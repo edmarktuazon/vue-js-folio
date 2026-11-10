@@ -34,13 +34,11 @@ const skills = reactive([
 const columns = [skills.slice(0, 3), skills.slice(3, 6), skills.slice(6, 9)];
 
 const introText = `
-Front-end development is my primary area of expertise, and I use Tailwind CSS for efficient UI development, along with JavaScript and Vue.js for interactivity and dynamic functionality.
- I also work with back-end technologies when project requirements call for full-stack functionality. 
-Here are the back-end technologies I work with. These include Node.js, Express.js, Firebase, Supabase, PHP, and MySQL, with AI tools such as Claude helping accelerate development. 
-I also handle domain setup and website deployment using GoDaddy, Namecheap, and Hostinger.
+I’m an HTML Email Campaign Developer with 3 years of experience building and maintaining legacy HTML email templates, using Acoustic Marketing Cloud for email automation and testing, and Jira for project management and collaboration.
+I’m also a front-end developer specializing in custom static and dynamic websites using Tailwind CSS, JavaScript, and Vue.js, with a focus on usability, performance, and responsive design. I’ve expanded into full-stack development with Node.js, Express.js, Firebase, Supabase, PHP, and MySQL to support client projects that need backend functionality. I also have experience with WordPress and Wix.
 <br />
 <br />
-I also have experience in email campaign development involving legacy HTML email templates and email marketing platforms such as Acoustic Marketing Cloud for automation and testing.`;
+I handle server management too, including domain setup and deployment with GoDaddy, Namecheap, and Hostinger, and I use AI tools like Claude to accelerate development.`;
 </script>
 
 <template>
@@ -59,9 +57,7 @@ I also have experience in email campaign development involving legacy HTML email
         >
           Edmark Tuazon.
           <span class="pt-2 text-neutral-200 font-normal block text-base"
-            >Experience as a website developer specializing in creating custom
-            static and dynamic websites, with a focus on usability, performance,
-            responsive design, and interactive user experiences.
+            >HTML Email Campaign Developer and front-end developer specializing in custom static and dynamic websites, with a focus on usability, performance, and responsive design.
           </span>
         </h1>
         <div class="flex items-center gap-x-4 my-4 w-full">
