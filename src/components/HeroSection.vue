@@ -65,17 +65,17 @@ const availability = "full-time";
 
 const availabilityOptions = {
   "full-time": {
-    message: "Available for full-time opportunities",
+    message: "I'm available for full-time role",
     label: "Open to full-time role",
     color: "#0dcaf0",
   },
   "part-time": {
-    message: "Available for part-time role",
+    message: "I'm available for part-time role",
     label: "Open to part-time role",
     color: "#0dcaf0",
   },
   freelance: {
-    message: "Available for freelance role",
+    message: "I'm available for freelance role",
     label: "Open to freelance role",
     color: "#0dcaf0",
   },
@@ -145,11 +145,14 @@ const stats = computed(() => [
             <img
               :src="EdmarkImg"
               alt="Edmark Tuazon"
-              class="w-full aspect-square object-cover rounded-2xl"
+              class="w-full aspect-square object-cover rounded-xl"
             />
 
             <!-- availability bubble -->
-            <div class="absolute -top-5 -right-12 z-10" role="status">
+            <div
+              class="absolute -top-6 -right-2 lg:-right-5 z-10"
+              role="status"
+            >
               <div
                 class="status-bubble relative flex items-center gap-2.5 bg-[#e5e7eb] text-[#131417] text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-lg"
               >
