@@ -195,7 +195,7 @@ const formatDescription = (description) => {
           "
         >
           <div
-            class="group h-full bg-neutral-900 rounded-2xl overflow-hidden"
+            class="group h-full bg-neutral-900 rounded-xl overflow-hidden"
             :class="
               index === featuredIndex
                 ? 'grid grid-cols-1 md:grid-cols-2'

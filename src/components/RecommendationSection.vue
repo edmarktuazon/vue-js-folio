@@ -72,7 +72,7 @@ const getInitials = (name) => {
           <div
             v-for="rec in recommendations"
             :key="rec.name"
-            class="relative p-8 bg-neutral-800/50 rounded-2xl border border-neutral-700 hover:border-neutral-500 hover:bg-neutral-800/80 transition-all duration-300 flex flex-col overflow-hidden group h-full"
+            class="relative p-8 bg-neutral-800/50 rounded-xl border border-neutral-700 flex flex-col overflow-hidden group h-full"
           >
             <svg
               class="w-12 h-12 text-neutral-400 mb-4 relative z-10 shrink-0"
