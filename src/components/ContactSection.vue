@@ -108,10 +108,10 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
 <template>
   <section
     id="contact"
-    class="bg-neutral-800 py-24 min-h-screen grid place-items-center"
+    class="bg-neutral-800 py-12 lg:py-24 min-h-screen grid place-items-center"
   >
     <div
-      class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[60%]"
+      class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[65%]"
       ref="targetElContact"
     >
       <div class="bg-neutral-900 p-8 md:p-12 rounded-xl">
@@ -177,7 +177,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 href="mailto:me.edmarktuazon@gmail.com"
                 class="text-neutral-400 underline text-sm"
               >
-                Or reach out directly — I'm also available for full-time roles.
+                Or reach out directly — I'm also available for full-time role.
               </a>
             </div>
           </div>

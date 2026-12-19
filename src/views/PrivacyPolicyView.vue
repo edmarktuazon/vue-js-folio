@@ -140,13 +140,6 @@ watch(() => route.hash, scrollToHash);
       </section>
 
       <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4 text-neutral-400">7. Kids</h2>
-        <p class="text-neutral-200 leading-relaxed">
-          This site isn’t for kids under 13. I don’t collect data from children.
-        </p>
-      </section>
-
-      <section class="mb-12">
         <h2 class="text-2xl font-semibold mb-4 text-neutral-400">8. Changes</h2>
         <p class="text-neutral-200 leading-relaxed">
           If I change this policy, I’ll update the date above.

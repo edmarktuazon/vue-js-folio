@@ -6,6 +6,7 @@ import WorkExperienceSection from "@/components/WorkExperienceSection.vue";
 import ContactSection from "@/components/ContactSection.vue";
 import RecommendationSection from "@/components/RecommendationSection.vue";
 import FooterSection from "@/components/FooterSection.vue";
+import VisitorCounter from "@/components/VisitorCounter.vue";
 </script>
 
 <template>
@@ -17,6 +18,7 @@ import FooterSection from "@/components/FooterSection.vue";
     <RecommendationSection />
     <ContactSection />
     <FooterSection />
+    <VisitorCounter />
   </div>
 
   <router-view v-else />

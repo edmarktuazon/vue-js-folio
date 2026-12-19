@@ -6,8 +6,9 @@ const { targetElRecommendationContent } = useMotionScrollAnim();
 const recommendations = [
   {
     name: "Nazh-Far Mariwa Berganio",
-    position:
-      "Land Acquisition Manager I Development Worker I President and Founder of Ako Bakwit, Inc. | IDP Rights Advocate I Political Officer | Entrepreneur | JCI Senator #84363",
+    position: "Board Member at Aquavia Water Company",
+    location: "Cainta, Calabarzon, Philippines",
+    website: { label: "akobakwit.com", url: "https://akobakwit.com" },
     text: `I had the pleasure of working with Edmark on the creation of Ako Bakwit’s website, and I can’t recommend him enough.
     <br /><br />
 He brought our vision to life — a platform that gives voice to bakwits and champions IDP rights. He was incredibly patient, creative, and committed, even with our tight timeline and limited resources as a grassroots organization.
@@ -18,7 +19,9 @@ If you need someone who is not only good at what he does, but also believes in t
   },
   {
     name: "Chris Mendoza",
-    position: "Client — Bring Me Game, Melbourne, Victoria, Australia",
+    position: "",
+    location: "Melbourne, Victoria, Australia",
+    website: { label: "bringmegame.com", url: "https://bringmegame.com" },
     text: `Thank you so much for your hard work to fulfilling my vision of the Bring Me Game website. Your dedication to your coding craft is second to none and I am definitely saving your details to make improvements to the website down the track.
 <br /><br />
 I’m so glad that I found your ad, you have fast tracked this project of mine by months!! 
@@ -43,9 +46,12 @@ const getInitials = (name) => {
 </script>
 
 <template>
-  <section id="recommendations" class="bg-neutral-800 py-24 scroll-mt-24">
+  <section
+    id="recommendations"
+    class="bg-neutral-800 py-12 lg:py-24 scroll-mt-24"
+  >
     <div
-      class="mx-auto px-4 md:px-8 lg:px-14 2xl:px-0 w-full xl:max-w-[80%] 2xl:max-w-[60%] z-50 relative"
+      class="mx-auto px-4 md:px-8 lg:px-14 2xl:px-0 w-full xl:max-w-[80%] 2xl:max-w-[65%] z-50 relative"
     >
       <div
         class="flex justify-start items-center mb-12 lg:mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
@@ -57,7 +63,7 @@ const getInitials = (name) => {
         </h3>
       </div>
 
-      <!-- Recommendation Cards -->
+      <!-- recommendation cards -->
       <div>
         <div
           class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
@@ -80,7 +86,7 @@ const getInitials = (name) => {
             </svg>
 
             <p
-              class="text-neutral-200 italic leading-relaxed mb-6 relative z-10 min-h-[220px] md:min-h-[260px] flex-grow"
+              class="text-neutral-200 italic leading-relaxed mb-6 relative z-10 min-h-[13.75rem] md:min-h-[16.25rem] flex-grow"
               v-html="rec.text"
             ></p>
 
@@ -89,20 +95,48 @@ const getInitials = (name) => {
             >
               <div class="flex items-center gap-3 min-w-0">
                 <div
-                  class="shrink-0 w-11 h-11 rounded-full bg-neutral-700 flex items-center justify-center text-neutral-200 font-semibold text-sm"
+                  class="sr-only shrink-0 w-11 h-11 rounded-full bg-neutral-700 flex items-center justify-center text-neutral-200 font-semibold text-sm"
                 >
                   {{ getInitials(rec.name) }}
                 </div>
-                <!-- General note -->
-                <!-- Fixed min-height so the footer block is consistent no matter how long the position text is -->
+
                 <div
-                  class="min-w-0 min-h-[90px] sm:min-h-[96px] flex flex-col justify-center"
+                  class="min-w-0 min-h-[5.625rem] sm:min-h-[6rem] flex flex-col justify-center"
                 >
-                  <p class="text-neutral-100 font-semibold">
-                    {{ rec.name }}
-                  </p>
-                  <p class="text-neutral-400 text-sm leading-snug">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                    <h5 class="text-neutral-400 font-semibold text-xl">
+                      {{ rec.name }}
+                    </h5>
+                    <a
+                      v-if="rec.website"
+                      :href="rec.website.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :title="`Visit ${rec.website.label}`"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-700/60 hover:bg-neutral-900 text-neutral-400 text-xs font-medium transition-colors active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-300"
+                    >
+                      {{ rec.website.label }}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="w-3 h-3 shrink-0"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 17 17 7" />
+                        <path d="M8 7h9v9" />
+                      </svg>
+                    </a>
+                  </div>
+                  <p class="text-neutral-200 text-sm leading-snug">
                     {{ rec.position }}
+                  </p>
+                  <p class="text-neutral-200 text-sm leading-snug">
+                    {{ rec.location }}
                   </p>
                 </div>
               </div>
@@ -129,7 +163,7 @@ const getInitials = (name) => {
 
               <div
                 v-else-if="rec.source === 'email'"
-                class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-neutral-700 text-neutral-400"
+                class="sr-only shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-neutral-700 text-neutral-400"
                 title="Sent via Email"
               >
                 <svg

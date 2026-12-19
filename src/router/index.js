@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
+const SITE_URL = "https://deved.onrender.com";
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -7,36 +9,39 @@ const router = createRouter({
       path: "/",
       name: "home",
       meta: {
-        title: "Edmark Tuazon | Frontend Web Developer",
+        title: "Edmark Tuazon | Web & Email Developer",
         metaTags: [
           {
             name: "description",
             content:
-              "Edmark Tuazon - Frontend Web Developer specializing in Vue.js, Tailwind CSS, and modern web technologies. Experienced in building dynamic, responsive websites and full-stack solutions using Node.js, Express.js, PHP, and MySQL.",
+              "Edmark Tuazon is a web and email developer in the Philippines, building custom websites with Vue.js and Tailwind CSS and HTML email campaigns with Acoustic.",
           },
           {
             name: "keywords",
             content:
-              "Edmark Tuazon, Frontend Developer, Vue.js Developer, Tailwind CSS, Bootstrap, JavaScript Developer, Web Developer Philippines, Full-stack Developer, Node.js, Express.js, PHP Developer",
+              "Edmark Tuazon, Web Developer, HTML Email Developer, Email Campaign Developer, Vue.js Developer, Tailwind CSS, JavaScript Developer, Frontend Developer, Full-stack Developer, Node.js, Express.js, PHP, WordPress, Acoustic, Silverpop, Web Developer Philippines",
           },
           { name: "author", content: "Edmark Tuazon" },
           { name: "robots", content: "index, follow" },
 
           { property: "og:type", content: "website" },
-          { property: "og:url", content: "https://deved.onrender.com/" },
+          { property: "og:url", content: `${SITE_URL}/` },
           {
             property: "og:title",
-            content:
-              "Edmark Tuazon - Frontend Web Developer | Vue.js & Tailwind CSS",
+            content: "Edmark Tuazon | Web & Email Developer",
           },
           {
             property: "og:description",
             content:
-              "Frontend Web Developer skilled in Vue.js, Tailwind CSS, Bootstrap, Node.js, Express.js, PHP & MySQL. Creating fast, responsive, and modern web experiences.",
+              "Web and email developer skilled in Vue.js, Tailwind CSS, Node.js, PHP, and MySQL, with 3+ years of HTML email campaign development.",
           },
           {
             property: "og:image",
-            content: "https://deved.onrender.com/developedbyed.png",
+            content: `${SITE_URL}/developedbyed.png`,
+          },
+          {
+            property: "og:image:alt",
+            content: "Edmark Tuazon, Web & Email Developer",
           },
           { property: "og:locale", content: "en_PH" },
           { property: "og:site_name", content: "Edmark Tuazon Portfolio" },
@@ -44,22 +49,22 @@ const router = createRouter({
           { name: "twitter:card", content: "summary_large_image" },
           {
             name: "twitter:title",
-            content: "Edmark Tuazon | Frontend Web Developer",
+            content: "Edmark Tuazon | Web & Email Developer",
           },
           {
             name: "twitter:description",
             content:
-              "Vue.js • Tailwind CSS • Node.js • Express • PHP • MySQL | Building modern, responsive web applications.",
+              "Vue.js • Tailwind CSS • Node.js • HTML Email • Acoustic | Custom websites and email campaigns.",
           },
           {
             name: "twitter:image",
-            content: "https://deved.onrender.com/og-image.jpg",
+            content: `${SITE_URL}/developedbyed.png`,
           },
 
           {
             tag: "link",
             rel: "canonical",
-            href: "https://deved.onrender.com/",
+            href: `${SITE_URL}/`,
           },
         ],
       },
@@ -69,7 +74,7 @@ const router = createRouter({
       name: "privacy",
       component: () => import("../views/PrivacyPolicyView.vue"),
       meta: {
-        title: "Edmark Tuazon | Privacy Policy ",
+        title: "Edmark Tuazon | Privacy Policy",
         metaTags: [
           {
             name: "description",
@@ -85,10 +90,7 @@ const router = createRouter({
           { name: "robots", content: "index, follow" },
 
           { property: "og:type", content: "website" },
-          {
-            property: "og:url",
-            content: "https://deved.onrender.com/privacy-policy",
-          },
+          { property: "og:url", content: `${SITE_URL}/privacy-policy` },
           { property: "og:title", content: "Privacy Policy | Edmark Tuazon" },
           {
             property: "og:description",
@@ -105,7 +107,7 @@ const router = createRouter({
           {
             tag: "link",
             rel: "canonical",
-            href: "https://deved.onrender.com/privacy-policy",
+            href: `${SITE_URL}/privacy-policy`,
           },
         ],
       },
@@ -127,16 +129,29 @@ const router = createRouter({
       },
     },
   ],
-  scrollBehavior() {
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.hash) return { el: to.hash, behavior: "smooth" };
     return { top: 0, behavior: "smooth" };
   },
 });
 
+const MANAGED_META = /^(description|keywords|author|robots|og:|twitter:)/;
+
+const isManagedMeta = (el) => {
+  const key = el.getAttribute("name") || el.getAttribute("property") || "";
+  return MANAGED_META.test(key);
+};
+
 router.afterEach((to) => {
   document.title = to.meta.title || "Edmark Tuazon";
 
-  const selectors = 'meta[name], meta[property], link[rel="canonical"]';
-  document.querySelectorAll(selectors).forEach((tag) => tag.remove());
+  document.querySelectorAll("meta[name], meta[property]").forEach((tag) => {
+    if (isManagedMeta(tag)) tag.remove();
+  });
+  document
+    .querySelectorAll('link[rel="canonical"]')
+    .forEach((tag) => tag.remove());
 
   const metaTags = to.meta.metaTags || [];
   metaTags.forEach((tagConfig) => {

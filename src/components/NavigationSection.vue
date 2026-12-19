@@ -48,7 +48,7 @@ const handleClick = (href) => {
       <div class="flex lg:justify-around justify-between items-center py-6">
         <!-- Logo -->
         <router-link to="/" class="z-50">
-          <span class="text-neutral-400 font-bold">DevelopedByEd.</span>
+          <span class="text-neutral-400 font-bold">DevelopedByEd</span>
         </router-link>
 
         <!-- Desktop Nav -->
@@ -62,19 +62,7 @@ const handleClick = (href) => {
               {{ link.label }}
             </a>
           </li>
-          <li>
-            <!-- Open to full-time (Desktop) -->
-            <a
-              href="#contact"
-              @click.prevent="handleClick('#contact')"
-              class="text-neutral-100 border-b border-dashed border-neutral-500 pb-0.5 inline-flex items-center gap-2 cursor-pointer"
-            >
-              <span
-                class="w-[7px] h-[7px] rounded-full bg-green-400 inline-block"
-              ></span>
-              Open to full-time
-            </a>
-          </li>
+
           <li>
             <!-- Project Inquiry (Desktop) -->
             <a
@@ -110,19 +98,7 @@ const handleClick = (href) => {
               {{ link.label }}
             </a>
           </li>
-          <li>
-            <!-- Open to full-time (Mobile) -->
-            <a
-              href="#contact"
-              @click.prevent="handleClick('#contact')"
-              class="font-bold text-neutral-100 border-b border-dashed border-neutral-500 pb-0.5 inline-flex items-center gap-2 cursor-pointer"
-            >
-              <span
-                class="w-[7px] h-[7px] rounded-full bg-green-400 inline-block"
-              ></span>
-              Open to full-time
-            </a>
-          </li>
+
           <li>
             <!-- Get a Quote Button (Mobile) -->
             <a

@@ -8,18 +8,18 @@ const { targetElWorkExperience } = useMotionScrollAnim();
 
 const workExperiences = [
   {
-    period: "October 2023 - Present",
+    period: "October 2023 - December 2026",
     role: "HTML Email Campaign Developer",
     company:
       "WHG Customer Services Philippines Inc. / evoke plc - Full-Time Hybrid",
     logo: EvokePlcLogo,
-    description: `Part of the Marketing Technology team, supporting the development and execution of targeted B2B and B2C marketing campaigns across US and international brands.
+    description: `Part of the Marketing Technology team, supporting the development and execution of targeted B2B and B2C marketing campaigns across global gaming and entertainment brands, working closely with CRM and QA teams to get every campaign tested and ready before launch.
  <br /><br />
-• Customize and implement legacy HTML and CSS email templates for targeted campaigns across brands, including WSOP, Mr. Green, and 888casino. Deploy the CRM-approved email templates to Acoustic Marketing Cloud for template IDs creation and internal testing.
+• Customize and implement legacy HTML/CSS email templates for each brand. Deploy CRM-approved templates to Acoustic (formerly IBM Watson Campaign Automation, Silverpop) for template ID creation and internal testing.
 <br /><br />
-• Modify site-wide HTML and CSS web based pop-up message for WSOP, and Mr. Green brand website. Powered by the in-house Online Message Group (OMG) system. Configure the CRM-approved OMG template into the OMG system to generate unique template IDs.
+•  Customize and implement site-wide HTML/CSS pop-up message templates for each brand's website. Configure CRM-approved templates in the in-house Online Message Group (OMG) system to generate unique template IDs.
 <br /><br />
-• Create SMS and Push notifications content for WSOP, Mr. Green, and 888casino. Implement the CRM-approved SMS and Push using the in-house UCC Admin system to set up the sending name, language, message body, and ID generation.`,
+• Create and implement SMS and Push notification content for each brand through the in-house UCC Admin system, configuring sender name, language, message body, and ID generation.`,
   },
   {
     period: "January 2026 - July 2026",
@@ -29,14 +29,14 @@ const workExperiences = [
     description: `
     Supporting the Web, SEO team and Owner & Chief Strategist by maintaining, troubleshooting, and optimizing existing websites.
 <br /><br />
-• Perform website maintenance for WordPress and Wix websites, including content, image, and layout updates; conduct website performance audits using Google PageSpeed Insights and troubleshoot front-end issues to maintain site functionality and performance.`,
+• Perform website maintenance for WordPress and Wix websites, including components, images, and layout updates, conduct website performance audits using Google Page Speed Insights and troubleshoot front-end issues to maintain site functionality and performance.`,
   },
   {
     period: "February 2022 - March 2025",
     role: "Frontend Web Developer",
     company: "Teamholix Communication Design Inc. - Contract Remote",
     logo: TeamholixLogo,
-    description: `Work closely with the Owner and Web Designer team to develop responsive and production-ready web interfaces by translating UI/UX designs into functional websites, followed by deployment, testing, debugging, and performance optimization.
+    description: `Work closely with the Owner and Web Designer team to develop responsive web interfaces by translating UI/UX designs into functional websites, followed by deployment, testing, debugging, and performance optimization.
 <br /><br />
 • Convert Adobe XD UI/UX designs into fully functional web interfaces using HTML5, CSS3, Tailwind CSS/Bootstrap5, and vanilla JavaScript, with PHP includes for modular website structuring.
 <br /><br />
@@ -48,10 +48,10 @@ const workExperiences = [
 <template>
   <section
     id="work"
-    class="bg-neutral-800 py-24 min-h-screen grid place-items-center"
+    class="bg-neutral-800 py-12 lg:py-24 min-h-screen grid place-items-center"
   >
     <div
-      class="px-4 md:px-8 mx-auto relative lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[60%]"
+      class="px-4 md:px-8 mx-auto relative lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[65%]"
     >
       <div
         class="flex justify-start items-center mb-12 lg:mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
@@ -107,7 +107,7 @@ const workExperiences = [
                     {{ work.role }}
                   </h4>
                 </div>
-                <h5 class="text-neutral-300 font-medium">{{ work.company }}</h5>
+                <h5 class="text-neutral-400 font-medium">{{ work.company }}</h5>
               </div>
 
               <p

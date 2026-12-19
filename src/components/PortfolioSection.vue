@@ -153,6 +153,9 @@ const portfolioSet = [
   },
 ];
 
+// Layout only: the first visible project is shown as the large featured card
+const featuredIndex = portfolioSet.findIndex((p) => !p.srOnly);
+
 const formatDescription = (description) => {
   return description;
 };
@@ -161,10 +164,10 @@ const formatDescription = (description) => {
 <template>
   <section
     id="portfolios"
-    class="bg-neutral-800 py-24 min-h-screen grid place-items-center"
+    class="bg-neutral-800 py-12 lg:py-24 min-h-screen grid place-items-center"
   >
     <div
-      class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[60%]"
+      class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[65%]"
     >
       <div
         class="flex justify-start items-center mb-12 lg:mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
@@ -176,14 +179,80 @@ const formatDescription = (description) => {
         </h3>
       </div>
 
-      <div ref="targetElPortfolios">
+      <div
+        ref="targetElPortfolios"
+        class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10"
+      >
         <div
           v-for="(portfolio, index) in portfolioSet"
           :key="index"
-          :class="portfolio.srOnly ? 'sr-only' : 'mb-12'"
+          :class="
+            portfolio.srOnly
+              ? 'sr-only'
+              : index === featuredIndex
+              ? 'md:col-span-2'
+              : ''
+          "
         >
-          <div class="grid gap-10 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-            <div class="col-span-1 xl:col-span-2 md:row-end-1 row-end-auto">
+          <div
+            class="group h-full bg-neutral-900 rounded-2xl overflow-hidden"
+            :class="
+              index === featuredIndex
+                ? 'grid grid-cols-1 md:grid-cols-2'
+                : 'flex flex-col'
+            "
+          >
+            <!-- project image -->
+            <div class="w-full order-first">
+              <a
+                :href="
+                  portfolio.type !== 'Corporate Project' &&
+                  portfolio.type !== 'Freelance Corporate Project'
+                    ? portfolio.link
+                    : null
+                "
+                :class="[
+                  portfolio.type === 'Corporate Project' ||
+                  portfolio.type === 'Freelance Corporate Project'
+                    ? 'pointer-events-none opacity-70 cursor-not-allowed block overflow-hidden relative'
+                    : 'block overflow-hidden relative',
+                  index === featuredIndex
+                    ? 'aspect-[16/10] md:aspect-auto md:h-full md:min-h-[320px]'
+                    : 'aspect-[16/10]',
+                ]"
+                target="_blank"
+                rel="noopener"
+              >
+                <img
+                  :src="portfolio.image"
+                  :alt="portfolio.title"
+                  class="w-full h-full object-cover object-top transform transition-transform duration-300"
+                  :class="
+                    portfolio.type !== 'Corporate Project' &&
+                    portfolio.type !== 'Freelance Corporate Project'
+                      ? 'group-hover:scale-105'
+                      : ''
+                  "
+                />
+                <div
+                  class="absolute inset-0 bg-black object-contain bg-opacity-50 opacity-0 transition-opacity duration-300 flex items-center justify-center gap-2 text-white text-lg font-semibold"
+                  :class="
+                    portfolio.type !== 'Corporate Project' &&
+                    portfolio.type !== 'Freelance Corporate Project'
+                      ? 'group-hover:opacity-100'
+                      : ''
+                  "
+                >
+                  Visit Project
+                  <font-awesome-icon
+                    icon="fa-solid fa-arrow-up-right-from-square"
+                  />
+                </div>
+              </a>
+            </div>
+
+            <!-- project details -->
+            <div class="p-6 md:p-8 flex-1 flex flex-col">
               <span class="text-accent-blue uppercase text-xs tracking-wider"
                 >{{ portfolio.type }} - {{ portfolio.year }}</span
               >
@@ -210,12 +279,12 @@ const formatDescription = (description) => {
                 <span
                   v-for="(tech, index) in portfolio.techStack"
                   :key="index"
-                  class="text-sm bg-neutral-600 text-neutral-200 px-2 py-1 rounded flex items-center gap-1"
+                  class="text-sm bg-neutral-600 text-neutral-400 px-2 py-1 rounded flex items-center gap-1"
                 >
                   <font-awesome-icon
                     v-if="Array.isArray(tech.icon)"
                     :icon="tech.icon"
-                    class="w-4 h-4 text-neutral-200"
+                    class="w-4 h-4 text-neutral-400"
                   />
                   <component
                     :is="tech.icon"
@@ -226,50 +295,23 @@ const formatDescription = (description) => {
                   {{ tech.name }}
                 </span>
               </div>
-            </div>
 
-            <div class="w-full h-full col-span-1 xl:col-span-6 grid row-end-1">
               <a
-                :href="
+                v-if="
+                  portfolio.link &&
                   portfolio.type !== 'Corporate Project' &&
                   portfolio.type !== 'Freelance Corporate Project'
-                    ? portfolio.link
-                    : null
                 "
-                :class="
-                  portfolio.type === 'Corporate Project' ||
-                  portfolio.type === 'Freelance Corporate Project'
-                    ? 'pointer-events-none opacity-70 cursor-not-allowed block overflow-hidden relative'
-                    : 'group block overflow-hidden relative'
-                "
+                :href="portfolio.link"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
+                class="mt-6 self-start inline-flex items-center gap-2 text-neutral-200 underline hover:text-neutral-400 transition-colors"
               >
-                <img
-                  :src="portfolio.image"
-                  :alt="portfolio.title"
-                  class="w-full h-full object-contain transform transition-transform duration-300"
-                  :class="
-                    portfolio.type !== 'Corporate Project' &&
-                    portfolio.type !== 'Freelance Corporate Project'
-                      ? 'group-hover:scale-105'
-                      : ''
-                  "
+                Visit Project
+                <font-awesome-icon
+                  icon="fa-solid fa-arrow-up-right-from-square"
+                  class="w-3.5 h-3.5"
                 />
-                <div
-                  class="absolute inset-0 bg-black object-contain bg-opacity-50 opacity-0 transition-opacity duration-300 flex items-center justify-center gap-2 text-white text-lg font-semibold"
-                  :class="
-                    portfolio.type !== 'Corporate Project' &&
-                    portfolio.type !== 'Freelance Corporate Project'
-                      ? 'group-hover:opacity-100'
-                      : ''
-                  "
-                >
-                  Visit Project
-                  <font-awesome-icon
-                    icon="fa-solid fa-arrow-up-right-from-square"
-                  />
-                </div>
               </a>
             </div>
           </div>
