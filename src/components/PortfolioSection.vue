@@ -42,9 +42,21 @@ const portfolioSet = [
     <a href="${urlText.akobakwit.url}" target="_blank" class="text-neutral-200 underline"><em>${urlText.akobakwit.title}</em></a>, an
     (NGO) advocating for the rights and welfare of internally displaced persons (IDPs) in the Philippines. Built with Vue.js and Supabase, the site includes a custom admin dashboard for managing content and blog posts. I developed the frontend, integrated Supabase for the backend, and built the admin interface by create, edit, and publish articles through a centralized CMS.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "Vue.js", icon: ["fab", "vuejs"] },
-      { name: "Supabase", icon: ["fa", "database"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "Vue.js", icon: ["fab", "vuejs"] },
+        ],
+      },
+      {
+        category: "Backend",
+        items: [{ name: "Supabase", icon: ["fa", "database"] }],
+      },
+      {
+        category: "Hosting & Domain",
+        items: [{ name: "GoDaddy", icon: ["fa", "globe"] }],
+      },
     ],
     type: "Freelance Project",
   },
@@ -59,9 +71,17 @@ const portfolioSet = [
     their Instagram username to join and have a chance to win exciting prizes. The Admin contacts the selected winners based on the fastest submissions. 
     The platform includes an Admin panel that allows for entering game prompts, viewing winners and participants, and managing photos submitted by users.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "Vue.js", icon: ["fab", "vuejs"] },
-      { name: "Firebase", icon: ["fa", "database"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "Vue.js", icon: ["fab", "vuejs"] },
+        ],
+      },
+      {
+        category: "Backend",
+        items: [{ name: "Firebase", icon: ["fa", "database"] }],
+      },
     ],
     type: "Freelance Project",
   },
@@ -71,8 +91,13 @@ const portfolioSet = [
     image: spcImg,
     description: `A freelance corporate web project for Satrap Power Corporation, built using the latest Vue.js to deliver a modern, responsive, and maintainable web application.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "Vue.js", icon: ["fab", "vuejs"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "Vue.js", icon: ["fab", "vuejs"] },
+        ],
+      },
     ],
     type: "Freelance Corporate Project",
     srOnly: true,
@@ -87,10 +112,24 @@ const portfolioSet = [
     featuring an Admin CMS-powered web application designed to connect users with the support services they need. The platform allows easy
     browsing of available programs, seamless interaction with the team, and efficient submission of requests, all with an intuitive and accessible interface.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "JavaScript", icon: ["fab", "js"] },
-      { name: "PHP", icon: ["fab", "php"] },
-      { name: "MySQL", icon: ["fa", "database"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "JavaScript", icon: ["fab", "js"] },
+        ],
+      },
+      {
+        category: "Backend",
+        items: [
+          { name: "PHP", icon: ["fab", "php"] },
+          { name: "MySQL", icon: ["fa", "database"] },
+        ],
+      },
+      {
+        category: "Hosting & Domain",
+        items: [{ name: "GoDaddy", icon: ["fa", "globe"] }],
+      },
     ],
     type: "Freelance Project",
   },
@@ -104,9 +143,17 @@ const portfolioSet = [
     The website provides users with an informative platform to explore products, learn about services,
     and stay updated on company news and initiatives.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "JavaScript", icon: ["fab", "js"] },
-      { name: "PHP", icon: ["fab", "php"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "JavaScript", icon: ["fab", "js"] },
+        ],
+      },
+      {
+        category: "Backend",
+        items: [{ name: "PHP", icon: ["fab", "php"] }],
+      },
     ],
     type: "Corporate Project",
   },
@@ -118,9 +165,17 @@ const portfolioSet = [
     products in the Philippines. The website allows users to explore BEC’s product lineup, learn about brand partnerships,
     and access information on services and nationwide locations, providing an informative platform for clients and partners.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "JavaScript", icon: ["fab", "js"] },
-      { name: "PHP", icon: ["fab", "php"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "JavaScript", icon: ["fab", "js"] },
+        ],
+      },
+      {
+        category: "Backend",
+        items: [{ name: "PHP", icon: ["fab", "php"] }],
+      },
     ],
     type: "Corporate Project",
   },
@@ -131,8 +186,13 @@ const portfolioSet = [
     link: "https://olivia-rodrigo-site-cloned.vercel.app/",
     description: `A practice personal web application project replicating the official <a href="${urlText.oliviaRodrigo.url}" target="_blank" class="text-neutral-200 underline"><em>${urlText.oliviaRodrigo.title}</em></a> Store website. Built to improve frontend skill specially Vue.js.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "Vue.js", icon: ["fab", "vuejs"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "Vue.js", icon: ["fab", "vuejs"] },
+        ],
+      },
     ],
     type: "Personal Project",
     srOnly: true,
@@ -145,15 +205,22 @@ const portfolioSet = [
     users to explore services, learn about the team, view case studies, and understand the agency’s results-driven
     approach through clear and engaging content.`,
     techStack: [
-      { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
-      { name: "JavaScript", icon: ["fab", "js"] },
-      { name: "PHP", icon: ["fab", "php"] },
+      {
+        category: "Frontend",
+        items: [
+          { name: "Tailwind CSS", icon: markRaw(TailwindCSSIcon) },
+          { name: "JavaScript", icon: ["fab", "js"] },
+        ],
+      },
+      {
+        category: "Backend",
+        items: [{ name: "PHP", icon: ["fab", "php"] }],
+      },
     ],
     type: "Corporate Project",
   },
 ];
 
-// Layout only: the first visible project is shown as the large featured card
 const featuredIndex = portfolioSet.findIndex((p) => !p.srOnly);
 
 const formatDescription = (description) => {
@@ -170,12 +237,12 @@ const formatDescription = (description) => {
       class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[65%]"
     >
       <div
-        class="flex justify-start items-center mb-12 lg:mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
+        class="flex justify-start items-center mb-8 lg:mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
           class="text-neutral-200 font-bold text-3xl md:text-4xl whitespace-wrap md:whitespace-nowrap"
         >
-          Featured Projects that I've built
+          Featured projects that I've built
         </h3>
       </div>
 
@@ -203,7 +270,7 @@ const formatDescription = (description) => {
             "
           >
             <!-- project image -->
-            <div class="w-full order-first">
+            <div class="w-full order-first relative">
               <a
                 :href="
                   portfolio.type !== 'Corporate Project' &&
@@ -235,19 +302,41 @@ const formatDescription = (description) => {
                   "
                 />
                 <div
-                  class="absolute inset-0 bg-black object-contain bg-opacity-50 opacity-0 transition-opacity duration-300 flex items-center justify-center gap-2 text-white text-lg font-semibold"
+                  class="absolute inset-0 bg-black object-contain bg-opacity-50 opacity-0 transition-opacity duration-300"
                   :class="
                     portfolio.type !== 'Corporate Project' &&
                     portfolio.type !== 'Freelance Corporate Project'
                       ? 'group-hover:opacity-100'
                       : ''
                   "
-                >
-                  Visit Project
-                  <font-awesome-icon
-                    icon="fa-solid fa-arrow-up-right-from-square"
-                  />
-                </div>
+                ></div>
+              </a>
+              <span
+                v-if="
+                  portfolio.type === 'Corporate Project' ||
+                  portfolio.type === 'Freelance Corporate Project'
+                "
+                class="absolute left-3 bottom-3 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 bg-neutral-800/90 px-3 py-1.5 rounded-full"
+              >
+                <font-awesome-icon icon="fa-solid fa-lock" class="w-3 h-3" />
+                Confidential — NDA Project
+              </span>
+              <a
+                v-if="
+                  portfolio.link &&
+                  portfolio.type !== 'Corporate Project' &&
+                  portfolio.type !== 'Freelance Corporate Project'
+                "
+                :href="portfolio.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute left-3 bottom-3 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 bg-neutral-800/90 px-3 py-1.5 rounded-full"
+              >
+                View live site
+                <font-awesome-icon
+                  icon="fa-solid fa-arrow-up-right-from-square"
+                  class="w-3 h-3"
+                />
               </a>
             </div>
 
@@ -260,59 +349,46 @@ const formatDescription = (description) => {
                 <h4 class="text-2xl font-bold text-neutral-400">
                   {{ portfolio.title }}
                 </h4>
-                <span
-                  v-if="
-                    portfolio.type === 'Corporate Project' ||
-                    portfolio.type === 'Freelance Corporate Project'
-                  "
-                  class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 bg-neutral-700/60 border border-neutral-600 px-2.5 py-1 rounded-full"
-                >
-                  <font-awesome-icon icon="fa-solid fa-lock" class="w-3 h-3" />
-                  Confidential — NDA Project
-                </span>
               </div>
               <p
-                class="text-neutral-200 mt-4"
+                class="text-neutral-200 mt-2"
                 v-html="formatDescription(portfolio.description)"
               ></p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span
-                  v-for="(tech, index) in portfolio.techStack"
-                  :key="index"
-                  class="text-sm bg-neutral-600 text-neutral-400 px-2 py-1 rounded flex items-center gap-1"
+
+              <div class="mt-10 flex flex-row flex-wrap gap-4">
+                <div
+                  v-for="group in portfolio.techStack"
+                  :key="group.category"
+                  class="flex flex-col gap-2"
                 >
-                  <font-awesome-icon
-                    v-if="Array.isArray(tech.icon)"
-                    :icon="tech.icon"
-                    class="w-4 h-4 text-neutral-400"
-                  />
-                  <component
-                    :is="tech.icon"
-                    v-else
-                    class="w-4 h-4 text-accent-blue"
-                  />
+                  <h4
+                    class="text-xs font-thin uppercase tracking-widest text-neutral-400"
+                  >
+                    {{ group.category }}
+                  </h4>
+                  <!-- tech stack -->
+                  <div class="flex flex-col items-start gap-2">
+                    <div
+                      v-for="(tech, index) in group.items"
+                      :key="index"
+                      class="text-sm bg-neutral-600 text-neutral-400 px-2 py-1 rounded flex items-center gap-1"
+                    >
+                      <font-awesome-icon
+                        v-if="Array.isArray(tech.icon)"
+                        :icon="tech.icon"
+                        class="w-4 h-4 text-neutral-400"
+                      />
+                      <component
+                        :is="tech.icon"
+                        v-else
+                        class="w-4 h-4 text-accent-blue"
+                      />
 
-                  {{ tech.name }}
-                </span>
+                      {{ tech.name }}
+                    </div>
+                  </div>
+                </div>
               </div>
-
-              <a
-                v-if="
-                  portfolio.link &&
-                  portfolio.type !== 'Corporate Project' &&
-                  portfolio.type !== 'Freelance Corporate Project'
-                "
-                :href="portfolio.link"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-6 self-start inline-flex items-center gap-2 text-neutral-200 underline hover:text-neutral-400 transition-colors"
-              >
-                Visit Project
-                <font-awesome-icon
-                  icon="fa-solid fa-arrow-up-right-from-square"
-                  class="w-3.5 h-3.5"
-                />
-              </a>
             </div>
           </div>
         </div>

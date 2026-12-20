@@ -45,9 +45,10 @@ const workCategories = [
   {
     title: "Email Campaign Development",
     blurb:
-      "Customizing and maintaining legacy HTML email templates, executing email campaigns through marketing automation tools, and conduct testing for B2B and B2C marketing campaigns.",
+      "Customizing and maintaining legacy HTML email templates, executing email campaigns through marketing automation tool, and conduct testing for B2B and B2C marketing campaigns.",
     tech: [
-      "HTML, CSS",
+      "HTML",
+      "CSS",
       "Acoustic (formerly IBM Silverpop)",
       "Jira (Atlassian)",
     ],
@@ -55,7 +56,7 @@ const workCategories = [
   {
     title: "CMS & Deployment",
     blurb:
-      "Customizing and maintaining WordPress and Wix sites, including components, images, and layout updates, conduct website performance audits, and troubleshoot front-end issues to maintain site functionality and performance. Also conduct domain setup and deployment for seamless website launch.",
+      "Customizing and maintaining WordPress and Wix sites, including page components, images, and UI improvements, conduct website performance audits, and troubleshoot front-end issues to maintain site functionality and performance. Also conduct domain setup and deployment for seamless website launch.",
     tech: ["WordPress", "Wix", "GoDaddy", "Namecheap", "Hostinger"],
   },
 ];
@@ -115,10 +116,10 @@ const stats = computed(() => [
             Web &amp; Email Campaign Developer
           </p>
           <p class="mt-6 text-[1.0625rem] leading-[1.7] text-neutral-200">
-            Website developer building custom static and dynamic websites with a
-            focus on usability, performance, and responsive design. I also bring
-            3+ years of commercial experience developing, maintaining, and
-            testing HTML email campaigns using marketing automation platforms.
+            I build custom static and dynamic websites with a focus on
+            usability, performance, and responsive design. I also bring 3+ years
+            of commercial experience developing, maintaining, and testing HTML
+            email campaigns using marketing automation platform.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3.5">
@@ -200,7 +201,7 @@ const stats = computed(() => [
           <h3
             class="text-neutral-200 font-bold text-2xl whitespace-wrap md:whitespace-nowrap"
           >
-            What I work with
+            Here's what I work with
           </h3>
         </div>
 

@@ -54,12 +54,12 @@ const getInitials = (name) => {
       class="mx-auto px-4 md:px-8 lg:px-14 2xl:px-0 w-full xl:max-w-[80%] 2xl:max-w-[65%] z-50 relative"
     >
       <div
-        class="flex justify-start items-center mb-12 lg:mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
+        class="flex justify-start items-center mb-8 lg:mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
           class="text-neutral-200 font-bold text-3xl md:text-4xl whitespace-wrap md:whitespace-nowrap"
         >
-          What people say about working with me
+          What clients say about working with me
         </h3>
       </div>
 
@@ -75,7 +75,7 @@ const getInitials = (name) => {
             class="relative p-8 bg-neutral-800/50 rounded-xl border border-neutral-700 flex flex-col overflow-hidden group h-full"
           >
             <svg
-              class="w-12 h-12 text-neutral-400 mb-4 relative z-10 shrink-0"
+              class="w-16 h-16 text-neutral-400 mb-4 relative z-10 shrink-0"
               fill="currentColor"
               viewBox="0 0 32 32"
               aria-hidden="true"
@@ -91,7 +91,7 @@ const getInitials = (name) => {
             ></p>
 
             <div
-              class="flex items-center justify-between gap-4 mt-auto pt-6 border-t border-neutral-700 relative z-10"
+              class="flex items-center justify-between gap-4 mt-auto border-t pt-4 border-neutral-700 relative z-10"
             >
               <div class="flex items-center gap-3 min-w-0">
                 <div
@@ -100,10 +100,8 @@ const getInitials = (name) => {
                   {{ getInitials(rec.name) }}
                 </div>
 
-                <div
-                  class="min-w-0 min-h-[5.625rem] sm:min-h-[6rem] flex flex-col justify-center"
-                >
-                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                <div class="flex flex-col justify-center">
+                  <div class="flex flex-row items-center gap-x-2 gap-y-1.5">
                     <h5 class="text-neutral-400 font-semibold text-xl">
                       {{ rec.name }}
                     </h5>
@@ -113,7 +111,7 @@ const getInitials = (name) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       :title="`Visit ${rec.website.label}`"
-                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-700/60 hover:bg-neutral-900 text-neutral-400 text-xs font-medium transition-colors active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-300"
+                      class="sr-only inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-700/60 hover:bg-neutral-900 text-neutral-400 text-xs font-medium transition-colors active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-300"
                     >
                       {{ rec.website.label }}
                       <svg
@@ -132,7 +130,7 @@ const getInitials = (name) => {
                       </svg>
                     </a>
                   </div>
-                  <p class="text-neutral-200 text-sm leading-snug">
+                  <p class="text-neutral-200 text-sm leading-snug py-1">
                     {{ rec.position }}
                   </p>
                   <p class="text-neutral-200 text-sm leading-snug">
