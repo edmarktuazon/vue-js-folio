@@ -18,7 +18,7 @@ let timeoutId = null;
 const submitTime = ref(0);
 
 // reCAPTCHA v2 checkbox
-const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+const RECAPTCHA_SITE_KEY = "6LcHH04uAAAAAHvTyERXItGeZwqAptSRr2bfS3cj";
 const captchaEl = ref(null);
 const captchaToken = ref("");
 let widgetId = null;
