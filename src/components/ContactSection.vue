@@ -13,8 +13,61 @@ const formData = ref({
 });
 const isSubmitting = ref(false);
 const submitMessage = ref("");
+const isSuccess = ref(false);
 let timeoutId = null;
 const submitTime = ref(0);
+
+// reCAPTCHA v2 checkbox
+const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+const captchaEl = ref(null);
+const captchaToken = ref("");
+let widgetId = null;
+
+function loadRecaptcha() {
+  return new Promise((resolve, reject) => {
+    if (window.grecaptcha?.render) return resolve();
+
+    window.onRecaptchaLoad = () => resolve();
+
+    if (!document.getElementById("recaptcha-script")) {
+      const script = document.createElement("script");
+      script.id = "recaptcha-script";
+      script.src =
+        "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit";
+      script.async = true;
+      script.onerror = () => {
+        script.remove();
+        reject(new Error("reCAPTCHA failed to load"));
+      };
+      document.head.appendChild(script);
+    }
+  });
+}
+
+async function renderCaptcha() {
+  try {
+    await loadRecaptcha();
+    if (!captchaEl.value || widgetId !== null) return;
+
+    widgetId = window.grecaptcha.render(captchaEl.value, {
+      sitekey: RECAPTCHA_SITE_KEY,
+      theme: "dark",
+      size: captchaEl.value.offsetWidth < 304 ? "compact" : "normal",
+      callback: (token) => (captchaToken.value = token),
+      "expired-callback": () => (captchaToken.value = ""),
+      "error-callback": () => (captchaToken.value = ""),
+    });
+  } catch (err) {
+    console.error(err);
+    submitMessage.value =
+      "Verification failed to load. Please refresh the page.";
+  }
+}
+
+function resetCaptcha() {
+  captchaToken.value = "";
+  if (widgetId !== null) window.grecaptcha.reset(widgetId);
+}
 
 const setFormType = (type) => {
   formData.value.type = type;
@@ -48,22 +101,27 @@ Looking forward to discussing the next steps.${closing}`;
 onMounted(() => {
   submitTime.value = Date.now();
   setFormType("quote");
+  renderCaptcha();
 });
 
 const submitForm = async () => {
-  isSubmitting.value = true;
+  isSuccess.value = false;
   submitMessage.value = "";
+  clearTimeout(timeoutId);
 
   if (formData.value.honeypot) {
     submitMessage.value = "Spam detected. Please try again.";
-    isSubmitting.value = false;
     return;
   }
   if (Date.now() - submitTime.value < 3000) {
     submitMessage.value = "Please take a moment to fill out the form.";
-    isSubmitting.value = false;
     return;
   }
+  if (!captchaToken.value) {
+    submitMessage.value = "Please confirm that you’re not a robot.";
+    return;
+  }
+  isSubmitting.value = true;
 
   const API_URL = import.meta.env.PROD
     ? "https://deved-api.onrender.com"
@@ -73,11 +131,15 @@ const submitForm = async () => {
     const res = await fetch(`${API_URL}/send-email`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData.value),
+      body: JSON.stringify({
+        ...formData.value,
+        captchaToken: captchaToken.value,
+      }),
     });
     const data = await res.json();
 
     if (data.success) {
+      isSuccess.value = true;
       submitMessage.value =
         "Got your message! I’ll get back to you at the earliest opportunity.";
       formData.value = {
@@ -98,6 +160,7 @@ const submitForm = async () => {
     submitMessage.value =
       "Network error. Please check your connection and try again.";
   } finally {
+    resetCaptcha();
     isSubmitting.value = false;
   }
 };
@@ -146,6 +209,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               class="flex p-2 gap-2 bg-neutral-800 rounded-xl w-full max-w-md"
             >
               <button
+                type="button"
                 @click="setFormType('quote')"
                 class="hover:bg-neutral-300 hover:text-neutral-900 transition"
                 :class="[
@@ -154,11 +218,12 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                     ? 'bg-neutral-400 text-neutral-900 shadow-lg'
                     : 'text-neutral-200',
                 ]"
-                aria-pressed="formData.type === 'quote'"
+                :aria-pressed="formData.type === 'quote'"
               >
                 Get a Quote
               </button>
               <button
+                type="button"
                 @click="setFormType('project')"
                 class="hover:bg-neutral-300 hover:text-neutral-900 transition"
                 :class="[
@@ -167,7 +232,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                     ? 'bg-neutral-400  text-neutral-900 shadow-lg'
                     : 'text-neutral-200',
                 ]"
-                aria-pressed="formData.type === 'project'"
+                :aria-pressed="formData.type === 'project'"
               >
                 Start a Project
               </button>
@@ -240,7 +305,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 id="message"
                 v-model="formData.message"
                 required
-                rows="10"
+                rows="12"
                 :disabled="isSubmitting"
                 class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-400 placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
                 :placeholder="
@@ -251,9 +316,12 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               ></textarea>
             </div>
 
+            <!-- reCAPTCHA -->
+            <div ref="captchaEl" class="w-full min-h-[78px]"></div>
+
             <button
               type="submit"
-              :disabled="isSubmitting"
+              :disabled="isSubmitting || !captchaToken"
               class="w-full py-4 bg-neutral-400 hover:bg-neutral-300 text-neutral-900 font-bold rounded-xl focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
             >
               <span v-if="isSubmitting" class="flex gap-2 items-center">
@@ -292,8 +360,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 v-if="submitMessage"
                 :class="[
                   'p-4 rounded-xl text-sm font-medium text-center border',
-                  submitMessage.includes('Got your message') ||
-                  submitMessage.includes('earliest')
+                  isSuccess
                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                     : 'bg-red-500/10 text-red-400 border-red-500/30',
                 ]"
