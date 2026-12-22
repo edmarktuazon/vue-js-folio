@@ -11,6 +11,10 @@ console.log(
   process.env.BREVO_API_KEY ? "Loaded (hidden)" : "MISSING"
 );
 console.log("SENDER_EMAIL:", process.env.SENDER_EMAIL ? "Loaded" : "MISSING");
+console.log(
+  "RECAPTCHA_SECRET_KEY:",
+  process.env.RECAPTCHA_SECRET_KEY ? "Loaded (hidden)" : "MISSING"
+);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -20,6 +24,7 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
   "http://localhost:5000",
+  "https://nc11gx8k-5173.asse.devtunnels.ms",
 ];
 
 app.use(
@@ -39,19 +44,22 @@ app.use(
   })
 );
 
-// Limit request body size to prevent abuse via huge payloads
+// limit request body size to prevent abuse via huge payloads
 app.use(express.json({ limit: "10kb" }));
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
-  message: "Too many requests, please try again later.",
+  message: {
+    success: false,
+    message: "Too many requests, please try again later.",
+  },
 });
 
 app.set("trust proxy", 1);
 app.use("/send-email", limiter);
 
-// Basic email format check and for form validation
+// basic email format check and for form validation
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function escapeHtml(str) {
@@ -61,6 +69,26 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+async function verifyCaptcha(token) {
+  if (typeof token !== "string" || !token) return false;
+
+  const response = await fetch(
+    "https://www.google.com/recaptcha/api/siteverify",
+    {
+      method: "POST",
+      body: new URLSearchParams({
+        secret: process.env.RECAPTCHA_SECRET_KEY,
+        response: token,
+      }),
+    }
+  );
+  const result = await response.json();
+  const passed = result.success;
+
+  if (!passed) console.warn("Captcha rejected:", result);
+  return passed;
 }
 
 async function sendViaBrevo({ toEmail, replyToEmail, subject, html }) {
@@ -97,7 +125,7 @@ app.get("/health", (req, res) => {
 });
 
 app.post("/send-email", async (req, res) => {
-  const { name, email, message, type, honeypot } = req.body;
+  const { name, email, message, type, honeypot, captchaToken } = req.body || {};
 
   if (honeypot) {
     console.log("Spam attempt blocked (honeypot filled)");
@@ -137,7 +165,7 @@ app.post("/send-email", async (req, res) => {
     });
   }
 
-  // Only allow known values
+  // only allow known values
   const safeType = type === "quote" ? "quote" : "project";
 
   const subject =
@@ -152,7 +180,7 @@ app.post("/send-email", async (req, res) => {
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
 
-  // Form UI 
+  // form ui
   const html = `
 <!DOCTYPE html>
 <html>
@@ -214,6 +242,12 @@ app.post("/send-email", async (req, res) => {
 `;
 
   try {
+    if (!(await verifyCaptcha(captchaToken))) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Captcha verification failed." });
+    }
+
     await sendViaBrevo({
       toEmail: process.env.SENDER_EMAIL,
       replyToEmail: email,
