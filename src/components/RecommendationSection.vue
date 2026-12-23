@@ -1,5 +1,6 @@
 <script setup>
 import { useMotionScrollAnim } from "@/composables/useMotion.js";
+import SectionNumber from "@/components/SectionNumber.vue";
 
 const { targetElRecommendationContent } = useMotionScrollAnim();
 
@@ -59,8 +60,7 @@ const getInitials = (name) => {
         <h3
           class="text-neutral-200 tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
         >
-          <span class="text-accent-blue">04</span> / What clients say about
-          working with me
+          <SectionNumber number="04" /> / What clients say about working with me
         </h3>
       </div>
 

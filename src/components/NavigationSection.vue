@@ -12,6 +12,7 @@ const navLinks = [
   { label: "Portfolios", href: "#portfolios" },
   { label: "Experience", href: "#work" },
   { label: "Testimonials", href: "#recommendations" },
+  { label: "Project Inquiry", href: "#contact" },
 ];
 
 const toggleMenu = () => {
@@ -43,9 +44,9 @@ const handleClick = (href) => {
 </script>
 
 <template>
-  <header class="fixed top-0 w-full z-[999] bg-neutral-900">
-    <nav class="px-4 md:px-8">
-      <div class="flex lg:justify-around justify-between items-center py-6">
+  <header class="fixed top-0 w-full z-[999] bg-neutral-800">
+    <nav class="px-4 md:px-24">
+      <div class="flex justify-between items-center py-6">
         <!-- Logo -->
         <router-link to="/" class="z-50">
           <span class="text-neutral-400 font-bold">DevelopedByEd</span>
@@ -57,20 +58,12 @@ const handleClick = (href) => {
             <a
               :href="link.href"
               @click.prevent="handleClick(link.href)"
-              class="text-neutral-400 uppercase hover:text-neutral-100 transition-all cursor-pointer"
+              class="text-neutral-400 hover:text-neutral-100 transition-all cursor-pointer"
             >
               {{ link.label }}
             </a>
           </li>
         </ul>
-        <!-- Project Inquiry (Desktop) -->
-        <a
-          href="#contact"
-          @click.prevent="handleClick('#contact')"
-          class="hidden md:block bg-vermilion-orange uppercase hover:bg-neutral-300 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 active:scale-95 cursor-pointer"
-        >
-          Project Inquiry
-        </a>
 
         <!-- Burger -->
         <div class="lg:hidden cursor-pointer z-50" @click="toggleMenu">
@@ -93,17 +86,6 @@ const handleClick = (href) => {
               class="text-neutral-400 uppercase font-bold hover:text-neutral-100 cursor-pointer"
             >
               {{ link.label }}
-            </a>
-          </li>
-
-          <li>
-            <!-- Get a Quote Button (Mobile) -->
-            <a
-              href="#contact"
-              @click.prevent="handleClick('#contact')"
-              class="font-bold bg-vermilion-orange uppercase hover:bg-neutral-300 text-neutral-800 px-6 py-2.5 transition-all active:scale-95 cursor-pointer"
-            >
-              Project Inquiry
             </a>
           </li>
         </ul>

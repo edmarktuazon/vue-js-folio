@@ -305,7 +305,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 id="message"
                 v-model="formData.message"
                 required
-                rows="12"
+                rows="14"
                 :disabled="isSubmitting"
                 class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-400 placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
                 :placeholder="
@@ -322,7 +322,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <button
               type="submit"
               :disabled="isSubmitting || !captchaToken"
-              class="w-full py-4 bg-vermilion-orange uppercase hover:bg-neutral-300 text-neutral-900 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+              class="w-full py-4 bg-vermilion-orange uppercase hover:bg-vermilion-orange/90 text-neutral-900 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
             >
               <span v-if="isSubmitting" class="flex gap-2 items-center">
                 <svg

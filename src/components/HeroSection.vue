@@ -5,6 +5,7 @@ import InstagramIcon from "../components/icons/IconInstagram.vue";
 import LinkedInIcon from "../components/icons/IconLinkedIn.vue";
 import EdmarkImg from "../assets/images/edmark.jpg";
 import CV from "../assets/docs/Edmark_Tuazon_CV.pdf";
+import SectionNumber from "@/components/SectionNumber.vue";
 import { reactive, toRefs, computed } from "vue";
 import { useMotionScrollAnim } from "@/composables/useMotion.js";
 
@@ -68,17 +69,17 @@ const availabilityOptions = {
   "full-time": {
     message: "I'm available for full-time role",
     label: "Open to full-time role",
-    color: "#0dcaf0",
+    color: "#00a67e",
   },
   "part-time": {
     message: "I'm available for part-time role",
     label: "Open to part-time role",
-    color: "#0dcaf0",
+    color: "#00a67e",
   },
   freelance: {
     message: "I'm available for freelance role",
     label: "Open to freelance role",
-    color: "#0dcaf0",
+    color: "#00a67e",
   },
 };
 
@@ -106,9 +107,9 @@ const stats = computed(() => [
       >
         <!-- intro text -->
         <div class="flex flex-col flex-1">
-          <p class="text-base text-neutral-200">Hey there, I'm</p>
+          <p class="text-base text-vermilion-orange">Hey there, I'm</p>
           <h1
-            class="mt-2 font-bold text-[2.6875rem] leading-[1.05] sm:text-6xl lg:text-7xl text-accent-blue"
+            class="mt-2 font-bold text-[2.6875rem] leading-[1.05] sm:text-6xl lg:text-7xl text-neutral-100"
           >
             Edmark Tuazon
           </h1>
@@ -122,15 +123,13 @@ const stats = computed(() => [
             email campaigns using marketing automation platform.
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              :href="CV"
-              target="_blank"
-              class="bg-vermilion-orange text-center uppercase hover:bg-neutral-300 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 active:scale-95 cursor-pointer"
-            >
-              Peek at my CV
-            </a>
-          </div>
+          <a
+            :href="CV"
+            target="_blank"
+            class="bg-vermilion-orange text-center uppercase hover:bg-vermilion-orange/90 w-[10.375rem] mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 active:scale-95 cursor-pointer"
+          >
+            Peek at my CV
+          </a>
         </div>
 
         <!-- dev image -->
@@ -194,7 +193,7 @@ const stats = computed(() => [
           <h3
             class="text-neutral-200 tracking-wider uppercase font-bold text-2xl whitespace-wrap md:whitespace-nowrap"
           >
-            <span class="text-accent-blue">01</span> / Here's what I work with
+            <SectionNumber number="01" /> / Here's what I work with
           </h3>
         </div>
 

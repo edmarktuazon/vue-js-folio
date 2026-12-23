@@ -8,6 +8,7 @@ import spcImg from "../assets/images/spc.png";
 import mmImg from "../assets/images/mm.png";
 import orImg from "../assets/images/OR-site.png";
 import TailwindCSSIcon from "../components/icons/IconTailwindCSS.vue";
+import SectionNumber from "@/components/SectionNumber.vue";
 import { useMotionScrollAnim } from "@/composables/useMotion.js";
 import { reactive, markRaw } from "vue";
 
@@ -242,8 +243,8 @@ const formatDescription = (description) => {
         <h3
           class="text-neutral-200 tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
         >
-          <span class="text-accent-blue">02</span> / Featured projects that I've
-          built
+          <SectionNumber number="02" /> / Here's what I work with / Featured
+          projects that I've built
         </h3>
       </div>
 
@@ -343,7 +344,8 @@ const formatDescription = (description) => {
 
             <!-- project details -->
             <div class="p-6 md:p-8 flex-1 flex flex-col">
-              <span class="text-accent-blue uppercase text-xs tracking-wider"
+              <span
+                class="text-vermilion-orange uppercase text-xs tracking-wider"
                 >{{ portfolio.type }} - {{ portfolio.year }}</span
               >
               <div class="flex items-center gap-2 flex-wrap mt-2">

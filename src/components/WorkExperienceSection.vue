@@ -3,6 +3,7 @@ import { useMotionScrollAnim } from "@/composables/useMotion.js";
 import EvokePlcLogo from "../assets/images/company-logo/evoke.svg";
 import TeamholixLogo from "../assets/images/company-logo/teamholix.jpg";
 import LinkHelpers from "../assets/images/company-logo/linkhelpers.jfif";
+import SectionNumber from "@/components/SectionNumber.vue";
 
 const { targetElWorkExperience } = useMotionScrollAnim();
 
@@ -59,7 +60,7 @@ const workExperiences = [
         <h3
           class="text-neutral-200 tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
         >
-          <span class="text-accent-blue">03</span> / Work experience
+          <SectionNumber number="03" /> / Work experience
         </h3>
       </div>
 
@@ -94,7 +95,7 @@ const workExperiences = [
                   class="flex flex-col lg:flex-row items-start lg:items-center gap-2"
                 >
                   <div
-                    class="text-sm text-accent-blue uppercase tracking-wider order-1 lg:order-3"
+                    class="text-sm text-vermilion-orange uppercase tracking-wider order-1 lg:order-3"
                     v-html="work.period"
                   ></div>
                   <span

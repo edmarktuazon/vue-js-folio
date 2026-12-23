@@ -12,6 +12,7 @@ module.exports = {
         "neutral-400": "#aaaaaa",
         "neutral-300": "#c1c1c1",
         "neutral-200": "#6c717e",
+        "neutral-100": "#e2e8f0",
 
         // Accent
         "accent-blue": "#329dd2",
