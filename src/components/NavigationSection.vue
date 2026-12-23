@@ -57,23 +57,20 @@ const handleClick = (href) => {
             <a
               :href="link.href"
               @click.prevent="handleClick(link.href)"
-              class="text-neutral-400 hover:text-neutral-100 transition-all cursor-pointer"
+              class="text-neutral-400 uppercase hover:text-neutral-100 transition-all cursor-pointer"
             >
               {{ link.label }}
             </a>
           </li>
-
-          <li>
-            <!-- Project Inquiry (Desktop) -->
-            <a
-              href="#contact"
-              @click.prevent="handleClick('#contact')"
-              class="hidden md:block bg-neutral-400 hover:bg-neutral-300 text-neutral-900 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 rounded-xl active:scale-95 cursor-pointer"
-            >
-              Project Inquiry
-            </a>
-          </li>
         </ul>
+        <!-- Project Inquiry (Desktop) -->
+        <a
+          href="#contact"
+          @click.prevent="handleClick('#contact')"
+          class="hidden md:block bg-vermilion-orange uppercase hover:bg-neutral-300 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 active:scale-95 cursor-pointer"
+        >
+          Project Inquiry
+        </a>
 
         <!-- Burger -->
         <div class="lg:hidden cursor-pointer z-50" @click="toggleMenu">
@@ -93,7 +90,7 @@ const handleClick = (href) => {
             <a
               :href="link.href"
               @click.prevent="handleClick(link.href)"
-              class="text-neutral-400 font-bold hover:text-neutral-100 cursor-pointer"
+              class="text-neutral-400 uppercase font-bold hover:text-neutral-100 cursor-pointer"
             >
               {{ link.label }}
             </a>
@@ -104,7 +101,7 @@ const handleClick = (href) => {
             <a
               href="#contact"
               @click.prevent="handleClick('#contact')"
-              class="font-bold bg-neutral-400 hover:bg-neutral-300 text-neutral-900 px-6 py-2.5 rounded-xl transition-all active:scale-95 cursor-pointer"
+              class="font-bold bg-vermilion-orange uppercase hover:bg-neutral-300 text-neutral-800 px-6 py-2.5 transition-all active:scale-95 cursor-pointer"
             >
               Project Inquiry
             </a>

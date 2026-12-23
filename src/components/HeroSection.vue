@@ -108,11 +108,11 @@ const stats = computed(() => [
         <div class="flex flex-col flex-1">
           <p class="text-base text-neutral-200">Hey there, I'm</p>
           <h1
-            class="mt-2 font-bold text-[2.6875rem] leading-[1.05] sm:text-6xl lg:text-7xl text-neutral-400"
+            class="mt-2 font-bold text-[2.6875rem] leading-[1.05] sm:text-6xl lg:text-7xl text-accent-blue"
           >
             Edmark Tuazon
           </h1>
-          <p class="mt-3 text-2xl font-semibold text-accent-blue">
+          <p class="mt-3 text-2xl font-semibold text-neutral-200">
             Web &amp; Email Campaign Developer
           </p>
           <p class="mt-6 text-[1.0625rem] leading-[1.7] text-neutral-200">
@@ -124,16 +124,9 @@ const stats = computed(() => [
 
           <div class="mt-8 flex flex-wrap items-center gap-3.5">
             <a
-              href="#portfolios"
-              class="bg-neutral-400 hover:bg-neutral-300 text-neutral-900 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 rounded-xl active:scale-95 cursor-pointer"
-            >
-              Browse my projects
-            </a>
-            <a
               :href="CV"
               target="_blank"
-              download
-              class="border border-[#4b5563] text-neutral-400 font-bold text-base px-6 py-2.5 rounded-[0.625rem] hover:border-[#9ca3af] transition-colors active:scale-95"
+              class="bg-vermilion-orange text-center uppercase hover:bg-neutral-300 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 active:scale-95 cursor-pointer"
             >
               Peek at my CV
             </a>
@@ -185,7 +178,7 @@ const stats = computed(() => [
               rel="noopener noreferrer"
               :aria-label="social.name"
               :title="social.name"
-              class="grid place-items-center h-9 w-9 rounded-xl bg-[#1b1c21] border border-[#2a2b31] text-[#d1d5db] transition duration-200 hover:-translate-y-0.5 hover:border-[#4b5563] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#34d399]"
+              class="grid place-items-center h-9 w-9 rounded-xl bg-neutral-900 border border-neutral-600 text-neutral-300 transition duration-200 hover:-translate-y-0.5 hover:border-vermilion-orange hover:text-white focus-visible:outline focus-visible:outline-2"
             >
               <component :is="social.icon" class="w-5 h-5" />
             </a>
@@ -199,9 +192,9 @@ const stats = computed(() => [
           class="flex justify-start items-center mb-6 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
         >
           <h3
-            class="text-neutral-200 font-bold text-2xl whitespace-wrap md:whitespace-nowrap"
+            class="text-neutral-200 tracking-wider uppercase font-bold text-2xl whitespace-wrap md:whitespace-nowrap"
           >
-            Here's what I work with
+            <span class="text-accent-blue">01</span> / Here's what I work with
           </h3>
         </div>
 

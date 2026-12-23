@@ -14,7 +14,8 @@ module.exports = {
         "neutral-200": "#6c717e",
 
         // Accent
-        "accent-blue": "#0dcaf0",
+        "accent-blue": "#329dd2",
+        "vermilion-orange": "#ff4c2b",
       },
     },
   },

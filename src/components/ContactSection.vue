@@ -206,16 +206,16 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               }}
             </p>
             <div
-              class="flex p-2 gap-2 bg-neutral-800 rounded-xl w-full max-w-md"
+              class="flex p-2 gap-2 bg-neutral-800 uppercase w-full max-w-md"
             >
               <button
                 type="button"
                 @click="setFormType('quote')"
-                class="hover:bg-neutral-300 hover:text-neutral-900 transition"
+                class="hover:bg-vermilion-orange uppercase hover:text-neutral-900 transition"
                 :class="[
-                  'flex-1 py-3 px-5 rounded-lg font-bold',
+                  'flex-1 py-3 px-5  font-bold',
                   formData.type === 'quote'
-                    ? 'bg-neutral-400 text-neutral-900 shadow-lg'
+                    ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
                     : 'text-neutral-200',
                 ]"
                 :aria-pressed="formData.type === 'quote'"
@@ -225,11 +225,11 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               <button
                 type="button"
                 @click="setFormType('project')"
-                class="hover:bg-neutral-300 hover:text-neutral-900 transition"
+                class="hover:bg-vermilion-orange uppercase hover:text-neutral-900 transition"
                 :class="[
-                  'flex-1 py-3 px-5 rounded-lg font-bold',
+                  'flex-1 py-3 px-5  font-bold',
                   formData.type === 'project'
-                    ? 'bg-neutral-400  text-neutral-900 shadow-lg'
+                    ? 'bg-vermilion-orange  text-neutral-900 shadow-lg'
                     : 'text-neutral-200',
                 ]"
                 :aria-pressed="formData.type === 'project'"
@@ -322,7 +322,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <button
               type="submit"
               :disabled="isSubmitting || !captchaToken"
-              class="w-full py-4 bg-neutral-400 hover:bg-neutral-300 text-neutral-900 font-bold rounded-xl focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+              class="w-full py-4 bg-vermilion-orange uppercase hover:bg-neutral-300 text-neutral-900 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
             >
               <span v-if="isSubmitting" class="flex gap-2 items-center">
                 <svg
