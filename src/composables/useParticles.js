@@ -6,7 +6,7 @@ function startParticles() {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText =
-    "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999;pointer-events:none";
+    "position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none";
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext("2d");
@@ -21,12 +21,12 @@ function startParticles() {
     canvas.height = h * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const count = Math.min(35, Math.round((w * h) / 50000));
+    const count = Math.min(110, Math.round((w * h) / 22000));
     dots = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1 + Math.random(),
-      speed: 0.08 + Math.random() * 0.17,
+      r: 1 + Math.random() * 1,
+      speed: 0.09 + Math.random() * 0.18,
       color: COLORS[i % COLORS.length],
     }));
   }
@@ -34,7 +34,7 @@ function startParticles() {
   function draw() {
     cancelAnimationFrame(frame);
     ctx.clearRect(0, 0, w, h);
-    ctx.globalAlpha = 0.35;
+    ctx.globalAlpha = 0.6;
 
     for (const p of dots) {
       p.y -= p.speed;
