@@ -7,6 +7,8 @@ import ContactSection from "@/components/ContactSection.vue";
 import RecommendationSection from "@/components/RecommendationSection.vue";
 import FooterSection from "@/components/FooterSection.vue";
 import VisitorCounter from "@/components/VisitorCounter.vue";
+import { useParticles } from "@/composables/useParticles.js";
+useParticles();
 </script>
 
 <template>

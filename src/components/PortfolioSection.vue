@@ -241,10 +241,9 @@ const formatDescription = (description) => {
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
-          class="text-neutral-200 tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
         >
-          <SectionNumber number="02" /> / Here's what I work with / Featured
-          projects that I've built
+          <SectionNumber number="02" /> / Featured projects I've built
         </h3>
       </div>
 
@@ -318,7 +317,7 @@ const formatDescription = (description) => {
                   portfolio.type === 'Corporate Project' ||
                   portfolio.type === 'Freelance Corporate Project'
                 "
-                class="absolute left-3 bottom-3 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 bg-neutral-800/90 px-3 py-1.5 rounded-full"
+                class="absolute left-3 bottom-3 z-10 inline-flex items-center gap-1.5 text-sm font-medium font-poppins text-neutral-300 bg-neutral-800/90 px-3 py-1.5 rounded-full"
               >
                 <font-awesome-icon icon="fa-solid fa-lock" class="w-3 h-3" />
                 Confidential — NDA Project
@@ -332,7 +331,7 @@ const formatDescription = (description) => {
                 :href="portfolio.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="absolute left-3 bottom-3 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 bg-neutral-800/90 px-3 py-1.5 rounded-full"
+                class="absolute left-3 bottom-3 z-10 inline-flex items-center gap-1.5 text-sm font-medium font-poppins text-neutral-300 bg-neutral-800/90 px-3 py-1.5 rounded-full"
               >
                 View live site
                 <font-awesome-icon
@@ -345,27 +344,27 @@ const formatDescription = (description) => {
             <!-- project details -->
             <div class="p-6 md:p-8 flex-1 flex flex-col">
               <span
-                class="text-vermilion-orange uppercase text-xs tracking-wider"
+                class="text-vermilion-orange uppercase text-xs font-poppins tracking-wider"
                 >{{ portfolio.type }} - {{ portfolio.year }}</span
               >
               <div class="flex items-center gap-2 flex-wrap mt-2">
-                <h4 class="text-2xl font-bold text-neutral-400">
+                <h4 class="text-2xl font-bold text-neutral-400 font-poppins">
                   {{ portfolio.title }}
                 </h4>
               </div>
               <p
-                class="text-neutral-200 mt-2"
+                class="text-neutral-200 font-poppins mt-2"
                 v-html="formatDescription(portfolio.description)"
               ></p>
 
-              <div class="mt-10 flex flex-row flex-wrap gap-4">
+              <div class="mt-8 flex flex-row flex-wrap gap-4">
                 <div
                   v-for="group in portfolio.techStack"
                   :key="group.category"
                   class="flex flex-col gap-2"
                 >
                   <h4
-                    class="text-xs font-thin uppercase tracking-widest text-neutral-400"
+                    class="text-xs font-poppins font-thin uppercase tracking-widest text-neutral-300"
                   >
                     {{ group.category }}
                   </h4>
@@ -374,7 +373,7 @@ const formatDescription = (description) => {
                     <div
                       v-for="(tech, index) in group.items"
                       :key="index"
-                      class="text-sm bg-neutral-600 text-neutral-400 px-2 py-1 rounded flex items-center gap-1"
+                      class="text-sm font-poppins bg-neutral-600 text-neutral-400 px-2 py-1 rounded flex items-center gap-1"
                     >
                       <font-awesome-icon
                         v-if="Array.isArray(tech.icon)"

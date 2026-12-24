@@ -49,16 +49,18 @@ const handleClick = (href) => {
       <div class="flex justify-between items-center py-6">
         <!-- Logo -->
         <router-link to="/" class="z-50">
-          <span class="text-neutral-400 font-bold">DevelopedByEd</span>
+          <span class="text-neutral-400 font-bold text-lg font-poppins"
+            >DevelopedByEd</span
+          >
         </router-link>
 
         <!-- Desktop Nav -->
-        <ul class="hidden lg:flex gap-8 items-center">
+        <ul class="font-poppins hidden lg:flex gap-8 items-center">
           <li v-for="link in navLinks" :key="link.href">
             <a
               :href="link.href"
               @click.prevent="handleClick(link.href)"
-              class="text-neutral-400 hover:text-neutral-100 transition-all cursor-pointer"
+              class="text-neutral-400 leading-relaxed hover:text-vermilion-orange transition-all cursor-pointer"
             >
               {{ link.label }}
             </a>
@@ -77,13 +79,13 @@ const handleClick = (href) => {
       <transition name="fade">
         <ul
           v-if="isMenuOpen"
-          class="lg:hidden fixed inset-0 bg-neutral-900 flex flex-col items-center justify-center gap-12 text-xl"
+          class="text-xl font-poppins lg:hidden fixed inset-0 bg-neutral-900 flex flex-col items-center justify-center gap-12"
         >
           <li v-for="link in navLinks" :key="link.href">
             <a
               :href="link.href"
               @click.prevent="handleClick(link.href)"
-              class="text-neutral-400 uppercase font-bold hover:text-neutral-100 cursor-pointer"
+              class="text-neutral-400 leading-relaxed uppercase font-bold hover:text-vermilion-orange cursor-pointer"
             >
               {{ link.label }}
             </a>

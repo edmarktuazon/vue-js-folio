@@ -58,7 +58,7 @@ const workExperiences = [
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
-          class="text-neutral-200 tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
         >
           <SectionNumber number="03" /> / Work experience
         </h3>
@@ -95,7 +95,7 @@ const workExperiences = [
                   class="flex flex-col lg:flex-row items-start lg:items-center gap-2"
                 >
                   <div
-                    class="text-sm text-vermilion-orange uppercase tracking-wider order-1 lg:order-3"
+                    class="text-sm font-poppins text-vermilion-orange uppercase tracking-wider order-1 lg:order-3"
                     v-html="work.period"
                   ></div>
                   <span
@@ -103,16 +103,18 @@ const workExperiences = [
                   ></span>
 
                   <h4
-                    class="text-xl font-bold text-neutral-400 leading-tight order-2 lg:order-1"
+                    class="text-xl font-bold font-poppins text-neutral-400 leading-tight order-2 lg:order-1"
                   >
                     {{ work.role }}
                   </h4>
                 </div>
-                <h5 class="text-neutral-400 font-medium">{{ work.company }}</h5>
+                <h5 class="text-neutral-400 font-medium font-poppins">
+                  {{ work.company }}
+                </h5>
               </div>
 
               <p
-                class="mt-3 text-neutral-200 leading-relaxed"
+                class="mt-3 text-neutral-200 font-poppins leading-relaxed"
                 v-html="work.description"
               ></p>
               <div class="my-10" v-if="index !== workExperiences.length - 1">

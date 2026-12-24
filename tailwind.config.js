@@ -5,6 +5,10 @@ module.exports = {
   content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        bodoni: ["Bodoni Moda", "sans-serif"],
+        poppins: ["Poppins", "sans-serif"],
+      },
       colors: {
         "neutral-900": "#1d1e21",
         "neutral-800": "#161719",

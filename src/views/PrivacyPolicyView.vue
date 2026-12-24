@@ -21,7 +21,7 @@ watch(() => route.hash, scrollToHash);
 <template>
   <NavigationSection />
   <div
-    class="bg-neutral-800 py-24 min-h-screen flex items-center justify-center"
+    class="bg-neutral-800 py-24 min-h-screen flex items-center justify-center font-poppins"
   >
     <div
       class="mt-10 mx-auto px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[60%]"
@@ -32,7 +32,11 @@ watch(() => route.hash, scrollToHash);
         <h3
           class="text-neutral-200 font-bold text-4xl whitespace-wrap md:whitespace-nowrap"
         >
-          Privacy Policy
+          <strong
+            class="font-bold text-neutral-400 font-bodoni my-4 ml-0 md:-ml-1 leading-none text-5xl"
+            >Privacy Policy</strong
+          >
+
           <br />
           <span class="text-lg font-normal"
             >Last Update September 18, 2026</span
@@ -167,7 +171,7 @@ watch(() => route.hash, scrollToHash);
         <p class="mt-2">
           <router-link
             to="/"
-            class="inline-block px-6 py-3 bg-neutral-300 text-neutral-900 font-bold rounded-xl hover:shadow-lg transition"
+            class="bg-vermilion-orange text-center font-poppins uppercase hover:bg-vermilion-orange/90 w-[10.75rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition px-6 py-2.5 active:scale-95 cursor-pointer"
           >
             Back to Home
           </router-link>

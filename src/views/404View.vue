@@ -4,23 +4,25 @@
   >
     <div class="flex justify-center flex-col items-center z-50">
       <h1
-        class="font-bold text-neutral-400 my-4 ml-0 md:-ml-1 leading-none text-[clamp(4.625rem,_4.2802rem_+_1.7241vw,_5.25rem)]"
+        class="font-bold text-neutral-400 font-bodoni my-4 ml-0 md:-ml-1 leading-none text-9xl"
       >
         404
       </h1>
 
-      <h2 class="text-neutral-400 text-2xl md:text-3xl font-semibold mb-4">
+      <h2
+        class="text-neutral-400 text-2xl md:text-3xl font-semibold mb-4 font-poppins"
+      >
         Page Not Found
       </h2>
 
-      <p class="text-center text-gray-500 max-w-md mb-8">
+      <p class="text-center font-poppins text-gray-500 max-w-md mb-8">
         The page you're looking for might have been removed and not existing, or
         you may have entered the wrong link.
       </p>
 
       <router-link
         to="/"
-        class="bg-neutral-400 hover:bg-neutral-300 text-neutral-900 font-semibold px-6 py-2.5 rounded-xl transition-all active:scale-95"
+        class="bg-vermilion-orange text-center font-poppins uppercase hover:bg-vermilion-orange/90 w-[10.75rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition px-6 py-2.5 active:scale-95 cursor-pointer"
       >
         Back to Home
       </router-link>

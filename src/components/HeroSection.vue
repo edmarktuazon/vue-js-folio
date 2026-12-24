@@ -103,20 +103,28 @@ const stats = computed(() => [
       ref="targetElHeroContent"
     >
       <div
-        class="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-12 items-start"
+        class="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-20 md:gap-12 items-start"
       >
         <!-- intro text -->
         <div class="flex flex-col flex-1">
-          <p class="text-base text-vermilion-orange">Hey there, I'm</p>
-          <h1
-            class="mt-2 font-bold text-[2.6875rem] leading-[1.05] sm:text-6xl lg:text-7xl text-neutral-100"
-          >
-            Edmark Tuazon
-          </h1>
-          <p class="mt-3 text-2xl font-semibold text-neutral-200">
-            Web &amp; Email Campaign Developer
+          <p class="text-base text-vermilion-orange font-poppins">
+            Hey there, I'm
           </p>
-          <p class="mt-6 text-[1.0625rem] leading-[1.7] text-neutral-200">
+          <div class="w-full min-w-0 [container-type:inline-size]">
+            <h1
+              class="mt-2 font-bold font-bodoni uppercase whitespace-nowrap leading-[1.05] text-[length:min(10.5cqi,3.5rem)] text-neutral-100"
+            >
+              Edmark Tuazon
+            </h1>
+          </div>
+          <h2
+            class="sr-only mt-3 text-base sm:text-lg font-medium font-poppins uppercase tracking-wider text-neutral-300"
+          >
+            Web &amp; Email Campaign Developer
+          </h2>
+          <p
+            class="mt-2 text-[1.0625rem] leading-relaxed text-neutral-200 font-poppins"
+          >
             I build custom static and dynamic websites with a focus on
             usability, performance, and responsive design. I also bring 3+ years
             of commercial experience developing, maintaining, and testing HTML
@@ -126,7 +134,7 @@ const stats = computed(() => [
           <a
             :href="CV"
             target="_blank"
-            class="bg-vermilion-orange text-center uppercase hover:bg-vermilion-orange/90 w-[10.375rem] mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition px-6 py-2.5 active:scale-95 cursor-pointer"
+            class="bg-vermilion-orange text-center font-poppins uppercase hover:bg-vermilion-orange/90 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition px-6 py-2.5 active:scale-95 cursor-pointer"
           >
             Peek at my CV
           </a>
@@ -134,7 +142,7 @@ const stats = computed(() => [
 
         <!-- dev image -->
         <div class="flex flex-col items-center gap-4">
-          <div class="relative w-full max-w-[21.25rem]">
+          <div class="relative w-full md:max-w-[21.25rem]">
             <img
               :src="EdmarkImg"
               alt="Edmark Tuazon"
@@ -147,7 +155,7 @@ const stats = computed(() => [
               role="status"
             >
               <div
-                class="status-bubble relative flex items-center gap-2.5 bg-[#e5e7eb] text-[#131417] text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-lg"
+                class="status-bubble font-poppins relative flex items-center gap-2 bg-neutral-100 text-neutral-800 text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-lg"
               >
                 <span class="relative flex h-2.5 w-2.5 shrink-0">
                   <span
@@ -162,12 +170,12 @@ const stats = computed(() => [
                 {{ status.message }}
                 <!-- bubble tail -->
                 <span
-                  class="absolute -bottom-1.5 left-6 h-3 w-3 rotate-45 bg-[#e5e7eb]"
+                  class="absolute -bottom-1.5 left-6 h-3 w-3 rotate-45 bg-neutral-100"
                 ></span>
               </div>
             </div>
           </div>
-          <p class="text-[#9ca3af]">Find me online:</p>
+          <p class="text-neutral-400 text-sm font-poppins">Find me online:</p>
           <div class="flex items-center justify-center gap-3">
             <a
               v-for="social in socials"
@@ -188,10 +196,10 @@ const stats = computed(() => [
       <!-- what i work with -->
       <div class="mt-24">
         <div
-          class="flex justify-start items-center mb-6 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
+          class="flex justify-start items-center mb-8 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
         >
           <h3
-            class="text-neutral-200 tracking-wider uppercase font-bold text-2xl whitespace-wrap md:whitespace-nowrap"
+            class="text-neutral-100 tracking-wider uppercase font-bold font-bodoni text-2xl whitespace-wrap md:whitespace-nowrap"
           >
             <SectionNumber number="01" /> / Here's what I work with
           </h3>
@@ -207,11 +215,11 @@ const stats = computed(() => [
               {{ category.title }}
             </h3>
             <p
-              class="mt-2.5 mb-4 text-[0.9375rem] leading-[1.65] text-neutral-200"
+              class="mt-2.5 mb-4 text-[0.9375rem] leading-[1.65] font-poppins text-neutral-200"
             >
               {{ category.blurb }}
             </p>
-            <ul class="mt-auto flex flex-wrap gap-2">
+            <ul class="font-poppins mt-auto flex flex-wrap gap-2">
               <li
                 v-for="item in category.tech"
                 :key="item"
@@ -229,7 +237,9 @@ const stats = computed(() => [
         class="sr-only mt-8 pt-7 border-t border-[#26272c] grid grid-cols-1 sm:grid-cols-3 gap-5"
       >
         <div v-for="stat in stats" :key="stat.label">
-          <p class="text-[1.75rem] font-extrabold text-neutral-400">
+          <p
+            class="text-[1.75rem] font-extrabold text-neutral-400 font-poppins"
+          >
             {{ stat.value }}
           </p>
           <p class="text-sm text-neutral-200">{{ stat.label }}</p>

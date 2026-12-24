@@ -5,7 +5,7 @@ const currentYear = new Date().getFullYear();
 <template>
   <footer class="bg-neutral-900 p-6 z-50 relative px-8 lg:px-24">
     <div class="flex flex-col items-center justify-center space-y-2">
-      <p class="text-center text-sm text-neutral-200">
+      <p class="text-center text-sm text-neutral-200 font-poppins">
         Copyright &copy;2022-{{ currentYear }} Edmark Tuazon. All rights
         reserved.
       </p>

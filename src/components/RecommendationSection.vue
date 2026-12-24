@@ -58,7 +58,7 @@ const getInitials = (name) => {
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
-          class="text-neutral-200 tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-bold text-2xl md:text-3xl"
         >
           <SectionNumber number="04" /> / What clients say about working with me
         </h3>
@@ -87,7 +87,7 @@ const getInitials = (name) => {
             </svg>
 
             <p
-              class="text-neutral-200 italic leading-relaxed mb-6 relative z-10 min-h-[13.75rem] md:min-h-[16.25rem] flex-grow"
+              class="text-neutral-200 font-poppins italic leading-relaxed mb-6 relative z-10 min-h-[13.75rem] md:min-h-[16.25rem] flex-grow"
               v-html="rec.text"
             ></p>
 
@@ -103,7 +103,9 @@ const getInitials = (name) => {
 
                 <div class="flex flex-col justify-center">
                   <div class="flex flex-row items-center gap-x-2 gap-y-1.5">
-                    <h5 class="text-neutral-400 font-semibold text-xl">
+                    <h5
+                      class="text-neutral-400 font-semibold font-poppins text-xl"
+                    >
                       {{ rec.name }}
                     </h5>
                     <a
@@ -131,10 +133,12 @@ const getInitials = (name) => {
                       </svg>
                     </a>
                   </div>
-                  <p class="text-neutral-200 text-sm leading-snug py-1">
+                  <p
+                    class="text-neutral-200 text-sm font-poppins leading-snug py-1"
+                  >
                     {{ rec.position }}
                   </p>
-                  <p class="text-neutral-200 text-sm leading-snug">
+                  <p class="text-neutral-200 text-sm font-poppins leading-snug">
                     {{ rec.location }}
                   </p>
                 </div>
