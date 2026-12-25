@@ -9,10 +9,8 @@ import mmImg from "../assets/images/mm.png";
 import orImg from "../assets/images/OR-site.png";
 import TailwindCSSIcon from "../components/icons/IconTailwindCSS.vue";
 import SectionNumber from "@/components/SectionNumber.vue";
-import { useMotionScrollAnim } from "@/composables/useMotion.js";
 import { reactive, markRaw } from "vue";
-
-const { targetElPortfolios } = useMotionScrollAnim();
+import { vFadeUp } from "@/composables/useMotion.js";
 
 const urlText = reactive({
   akobakwit: {
@@ -247,13 +245,11 @@ const formatDescription = (description) => {
         </h3>
       </div>
 
-      <div
-        ref="targetElPortfolios"
-        class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10"
-      >
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
         <div
           v-for="(portfolio, index) in portfolioSet"
           :key="index"
+          v-fade-up="!portfolio.srOnly"
           :class="
             portfolio.srOnly
               ? 'sr-only'

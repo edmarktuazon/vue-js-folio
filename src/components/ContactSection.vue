@@ -198,7 +198,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
           <div
             class="min-w-0 space-y-4 flex items-center lg:items-start justify-center flex-col"
           >
-            <p class="text-neutral-400 text-sm font-poppins">
+            <p class="text-neutral-400 text-base font-poppins">
               <span v-if="formData.type === 'quote'" class="font-semibold">
                 Need a speedy estimate?</span
               >
@@ -219,12 +219,12 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               </span>
             </p>
             <div
-              class="flex p-1.5 sm:p-2 gap-1.5 sm:gap-2 bg-neutral-800 rounded-xl w-full max-w-md"
+              class="flex p-1.5 sm:p-2 gap-1.5 sm:gap-2 bg-neutral-800 rounded-xl w-full max-w-lg"
             >
               <button
                 type="button"
                 @click="setFormType('quote')"
-                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 text-base font-bold uppercase font-poppins rounded-lg hover:bg-vermilion-orange hover:text-neutral-900 transition"
+                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 transition"
                 :class="
                   formData.type === 'quote'
                     ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
@@ -237,7 +237,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               <button
                 type="button"
                 @click="setFormType('project')"
-                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 text-base font-bold uppercase font-poppins rounded-lg hover:bg-vermilion-orange hover:text-neutral-900 transition"
+                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 transition"
                 :class="
                   formData.type === 'project'
                     ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
@@ -251,13 +251,14 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div class="text-center lg:text-left">
               <a
                 href="mailto:me.edmarktuazon@gmail.com"
-                class="text-neutral-400 underline text-sm font-poppins font-light"
+                class="text-neutral-400 underline text-base font-poppins font-light hover:text-vermilion-orange transition"
               >
                 Or reach out directly via email: me.edmarktuazon@gmail.com
               </a>
             </div>
           </div>
 
+          <!-- form -->
           <form
             @submit.prevent="submitForm"
             class="min-w-0 space-y-6 bg-neutral-800 p-4 md:p-8 rounded-2xl border border-neutral-700"
@@ -272,9 +273,10 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div>
               <label
                 for="name"
-                class="block text-sm font-medium text-neutral-400 mb-2 font-poppins font-light"
-                >Name</label
+                class="block text-base font-light text-neutral-400 mb-2 font-poppins"
               >
+                Name
+              </label>
               <input
                 id="name"
                 v-model="formData.name"
@@ -289,9 +291,10 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div>
               <label
                 for="email"
-                class="block text-sm font-medium text-neutral-400 mb-2 font-poppins font-light"
-                >Email Address</label
+                class="block text-base text-neutral-400 mb-2 font-poppins font-light"
               >
+                Email Address
+              </label>
               <input
                 id="email"
                 v-model="formData.email"
@@ -306,12 +309,20 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div>
               <label
                 for="message"
-                class="block text-sm font-medium text-neutral-300 mb-2 font-poppins font-light"
+                class="block text-base font-light text-neutral-300 mb-2 font-poppins"
               >
                 {{
-                  formData.type === "quote" ? "Project Details" : "Your Idea"
+                  formData.type === "quote"
+                    ? "Project Details"
+                    : "Project Brief"
                 }}
               </label>
+
+              <p class="text-xs text-neutral-500 font-poppins font-light mb-3">
+                Feel free to edit this template below and add details about your
+                project.
+              </p>
+
               <textarea
                 id="message"
                 v-model="formData.message"
@@ -319,21 +330,15 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 rows="14"
                 :disabled="isSubmitting"
                 class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-400 font-poppins font-light placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
-                :placeholder="
-                  formData.type === 'quote'
-                    ? 'Briefly describe your project, timeline, and budget range...'
-                    : 'What’s your goal? Any must-have features or tech in mind?'
-                "
               ></textarea>
             </div>
 
-            <!-- reCAPTCHA -->
             <div ref="captchaEl" class="w-full"></div>
 
             <button
               type="submit"
               :disabled="isSubmitting || !captchaToken"
-              class="w-full py-4 bg-vermilion-orange uppercase font-poppins hover:bg-vermilion-orange/90 text-neutral-900 font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+              class="w-full py-4 bg-vermilion-orange uppercase font-poppins border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 text-neutral-900 font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
             >
               <span v-if="isSubmitting">
                 <svg
@@ -357,6 +362,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 </svg>
                 Sending...
               </span>
+
               <span v-else>
                 {{
                   formData.type === "quote"
@@ -370,7 +376,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               <div
                 v-if="submitMessage"
                 :class="[
-                  'p-4 rounded-xl text-sm font-medium text-center font-poppins border',
+                  'p-4 rounded-xl text-base font-light text-center font-poppins border',
                   isSuccess
                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                     : 'bg-red-500/10 text-red-400 border-red-500/30',
@@ -383,7 +389,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <p
               class="text-xs text-neutral-400 font-poppins font-light text-center mt-6"
             >
-              Your information is secure and never shared.
+              Your details are kept private and used only for communication.
               <router-link
                 to="/privacy-policy"
                 class="underline hover:text-vermilion-orange transition"

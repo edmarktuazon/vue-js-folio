@@ -38,9 +38,7 @@ watch(() => route.hash, scrollToHash);
           >
 
           <br />
-          <span class="text-lg font-normal"
-            >Last Update September 18, 2026</span
-          >
+          <span class="text-lg font-normal">Last Update December 25, 2026</span>
         </h3>
       </div>
 
@@ -49,9 +47,10 @@ watch(() => route.hash, scrollToHash);
           1. Who I Am
         </h2>
         <p class="text-neutral-200 leading-relaxed">
-          Hi, I’m <strong>Edmark Tuazon</strong>, a website developer from the
-          Philippines. This is my personal portfolio site. I care about your
-          privacy — that’s why I keep things simple and honest.
+          Hello, I’m <strong>Edmark Tuazon</strong>, Web & Email Campaign
+          Developer, I'm from province of Cavite, Philippines. This is my
+          personal portfolio site. I care about your privacy — that’s why I keep
+          things simple and honest.
         </p>
       </section>
 
@@ -60,7 +59,7 @@ watch(() => route.hash, scrollToHash);
           2. What I Collect
         </h2>
         <p class="text-neutral-200 leading-relaxed mb-4">
-          When you message me through the contact form, I only ask for:
+          When you message me through the project inquiry form, I only ask for:
         </p>
         <ul class="list-disc list-inside text-neutral-200 space-y-2 ml-4">
           <li><strong>Your Name</strong> – so I know who I’m talking to.</li>
@@ -133,18 +132,11 @@ watch(() => route.hash, scrollToHash);
           <li>Tell me to delete it.</li>
           <li>Correct any wrong info.</li>
         </ul>
-        <p class="text-neutral-200 leading-relaxed mt-4">
-          Just email me:
-          <a
-            href="mailto:me.edmarktuazon@gmail.com"
-            class="underline hover:text-neutral-100"
-            >me.edmarktuazon@gmail.com</a
-          >
-        </p>
+        <p class="text-neutral-200 leading-relaxed mt-4"></p>
       </section>
 
       <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4 text-neutral-400">8. Changes</h2>
+        <h2 class="text-2xl font-semibold mb-4 text-neutral-400">7. Changes</h2>
         <p class="text-neutral-200 leading-relaxed">
           If I change this policy, I’ll update the date above.
         </p>
@@ -154,7 +146,7 @@ watch(() => route.hash, scrollToHash);
         class="mb-12 p-6 bg-neutral-800/50 rounded-2xl border border-neutral-700"
       >
         <h2 class="text-2xl font-semibold mb-4 text-neutral-400">
-          9. Talk to Me
+          8. Talk to Me
         </h2>
         <p class="text-neutral-200 leading-relaxed">
           Got questions? Worried? <br />
@@ -166,18 +158,16 @@ watch(() => route.hash, scrollToHash);
           >.
         </p>
       </section>
-
-      <div class="text-center text-neutral-500 text-sm mt-16">
-        <p class="mt-2">
-          <router-link
-            to="/"
-            class="bg-vermilion-orange text-center font-poppins uppercase hover:bg-vermilion-orange/90 w-[10.75rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition px-6 py-2.5 active:scale-95 cursor-pointer"
-          >
-            Back to Home
-          </router-link>
-        </p>
+      <div class="flex items-center justify-center">
+        <router-link
+          to="/"
+          class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition-all duration-200 py-2.5 cursor-pointer"
+        >
+          Back to Home
+        </router-link>
       </div>
     </div>
   </div>
+
   <FooterSection />
 </template>

@@ -1,11 +1,9 @@
 <script setup>
-import { useMotionScrollAnim } from "@/composables/useMotion.js";
 import EvokePlcLogo from "../assets/images/company-logo/evoke.svg";
 import TeamholixLogo from "../assets/images/company-logo/teamholix.jpg";
 import LinkHelpers from "../assets/images/company-logo/linkhelpers.jfif";
 import SectionNumber from "@/components/SectionNumber.vue";
-
-const { targetElWorkExperience } = useMotionScrollAnim();
+import { vFadeUp } from "@/composables/useMotion.js";
 
 const workExperiences = [
   {
@@ -64,11 +62,11 @@ const workExperiences = [
         </h3>
       </div>
 
-      <div ref="targetElWorkExperience">
+      <div>
         <div
           v-for="(work, index) in workExperiences"
           :key="index"
-          class="flex flex-col md:flex-row rounded-lg hover:bg-neutral-800/50 transition"
+          class="flex flex-col md:flex-row rounded-lg hover:bg-neutral-800/50 transition-colors"
         >
           <!-- <div
             class="hidden md:flex flex-col w-48 text-sm font-medium text-accent-blue uppercase tracking-wider"
@@ -110,6 +108,7 @@ const workExperiences = [
 
               <p
                 class="mt-3 text-neutral-200 font-poppins font-light leading-relaxed"
+                v-fade-up
                 v-html="work.description"
               ></p>
               <div class="my-10" v-if="index !== workExperiences.length - 1">

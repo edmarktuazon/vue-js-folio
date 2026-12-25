@@ -100,13 +100,12 @@ const stats = computed(() => [
   >
     <div
       class="pt-24 lg:py-24 px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[65%]"
-      ref="targetElHeroContent"
     >
       <div
         class="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-20 md:gap-12 items-start"
       >
         <!-- intro text -->
-        <div class="flex flex-col flex-1">
+        <div class="flex flex-col flex-1" ref="targetElHeroContent">
           <p class="text-base text-vermilion-orange font-poppins font-light">
             Hey there, I'm
           </p>
@@ -123,7 +122,7 @@ const stats = computed(() => [
             Web &amp; Email Campaign Developer
           </h2>
           <p
-            class="mt-2 text-[1.0625rem] leading-relaxed font-light text-neutral-200 font-poppins"
+            class="mt-4 text-[1.0625rem] leading-relaxed font-light text-neutral-200 font-poppins"
           >
             I build custom static and dynamic websites with a focus on
             usability, performance, and responsive design. I also bring 3+ years
@@ -134,7 +133,7 @@ const stats = computed(() => [
           <a
             :href="CV"
             target="_blank"
-            class="bg-vermilion-orange text-center font-poppins uppercase hover:bg-vermilion-orange/90 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition px-6 py-2.5 active:scale-95 cursor-pointer"
+            class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition-all duration-200 py-2.5 cursor-pointer"
           >
             Peek at my CV
           </a>
@@ -168,6 +167,7 @@ const stats = computed(() => [
                   ></span>
                 </span>
                 {{ status.message }}
+
                 <!-- bubble tail -->
                 <span
                   class="absolute -bottom-1.5 left-6 h-3 w-3 rotate-45 bg-neutral-100"
@@ -175,6 +175,8 @@ const stats = computed(() => [
               </div>
             </div>
           </div>
+
+          <!-- social icons -->
           <p class="text-neutral-400 text-sm font-poppins font-light">
             Find me online
           </p>
