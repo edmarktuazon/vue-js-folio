@@ -338,7 +338,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <button
               type="submit"
               :disabled="isSubmitting || !captchaToken"
-              class="w-full py-4 bg-vermilion-orange uppercase font-poppins border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 text-neutral-900 font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+              class="w-full py-4 bg-vermilion-orange uppercase font-poppins border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 text-neutral-900 font-bold rounded-lg transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
             >
               <span v-if="isSubmitting">
                 <svg

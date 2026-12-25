@@ -127,14 +127,14 @@ const stats = computed(() => [
           >
             I build custom static and dynamic websites with a focus on
             usability, performance, and responsive design. I also bring 3+ years
-            of commercial experience developing, maintaining, and testing HTML
+            of commercial experience customizing, maintaining, and testing HTML
             email campaigns using marketing automation platform.
           </p>
 
           <a
             :href="CV"
             target="_blank"
-            class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold focus:outline-none focus:ring-2 focus:ring-neutral-200 transition-all duration-200 py-2.5 cursor-pointer"
+            class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold transition-all duration-200 py-2.5 cursor-pointer"
           >
             Peek at my CV
           </a>
