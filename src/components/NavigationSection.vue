@@ -49,7 +49,8 @@ const handleClick = (href) => {
       <div class="flex justify-between items-center py-6">
         <!-- Logo -->
         <router-link to="/" class="z-50">
-          <span class="text-neutral-400 font-bold text-lg font-poppins"
+          <span
+            class="text-neutral-400 font-bold text-sm lg:text-base font-poppins"
             >DevelopedByEd</span
           >
         </router-link>

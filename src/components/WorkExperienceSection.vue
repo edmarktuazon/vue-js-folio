@@ -58,7 +58,7 @@ const workExperiences = [
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-bold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
         >
           <SectionNumber number="03" /> / Work experience
         </h3>
@@ -91,19 +91,14 @@ const workExperiences = [
             </div>
             <div class="flex-1">
               <div class="flex flex-col items-start gap-2">
-                <div
-                  class="flex flex-col lg:flex-row items-start lg:items-center gap-2"
-                >
-                  <div
-                    class="text-sm font-poppins text-vermilion-orange uppercase tracking-wider order-1 lg:order-3"
-                    v-html="work.period"
-                  ></div>
+                <div class="grid grid-cols-1 gap-2">
                   <span
-                    class="bg-neutral-200 h-1 w-1 rounded-full hidden lg:block order-2"
+                    class="text-xs font-poppins font-light text-vermilion-orange uppercase tracking-wider"
+                    v-html="work.period"
                   ></span>
 
                   <h4
-                    class="text-xl font-bold font-poppins text-neutral-400 leading-tight order-2 lg:order-1"
+                    class="text-xl font-bold font-poppins text-neutral-400 leading-tight"
                   >
                     {{ work.role }}
                   </h4>
@@ -114,7 +109,7 @@ const workExperiences = [
               </div>
 
               <p
-                class="mt-3 text-neutral-200 font-poppins leading-relaxed"
+                class="mt-3 text-neutral-200 font-poppins font-light leading-relaxed"
                 v-html="work.description"
               ></p>
               <div class="my-10" v-if="index !== workExperiences.length - 1">

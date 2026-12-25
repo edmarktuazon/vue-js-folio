@@ -55,10 +55,10 @@ const getInitials = (name) => {
       class="mx-auto px-4 md:px-8 lg:px-14 2xl:px-0 w-full xl:max-w-[80%] 2xl:max-w-[65%] z-50 relative"
     >
       <div
-        class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
+        class="flex justify-start items-center mb-12 gap-3 relative leading-snug whitespace-normal lg:whitespace-nowrap after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-bold text-2xl md:text-3xl"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-2xl md:text-3xl"
         >
           <SectionNumber number="04" /> / What clients say about working with me
         </h3>
@@ -87,7 +87,7 @@ const getInitials = (name) => {
             </svg>
 
             <p
-              class="text-neutral-200 font-poppins italic leading-relaxed mb-6 relative z-10 min-h-[13.75rem] md:min-h-[16.25rem] flex-grow"
+              class="text-neutral-200 font-poppins font-light italic leading-relaxed mb-6 relative z-10 min-h-[13.75rem] md:min-h-[16.25rem] flex-grow"
               v-html="rec.text"
             ></p>
 
@@ -134,11 +134,13 @@ const getInitials = (name) => {
                     </a>
                   </div>
                   <p
-                    class="text-neutral-200 text-sm font-poppins leading-snug py-1"
+                    class="text-neutral-200 text-sm font-poppins font-light leading-snug py-1"
                   >
                     {{ rec.position }}
                   </p>
-                  <p class="text-neutral-200 text-sm font-poppins leading-snug">
+                  <p
+                    class="text-neutral-200 text-sm font-poppins font-light leading-snug"
+                  >
                     {{ rec.location }}
                   </p>
                 </div>

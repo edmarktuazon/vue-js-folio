@@ -107,23 +107,23 @@ const stats = computed(() => [
       >
         <!-- intro text -->
         <div class="flex flex-col flex-1">
-          <p class="text-base text-vermilion-orange font-poppins">
+          <p class="text-base text-vermilion-orange font-poppins font-light">
             Hey there, I'm
           </p>
           <div class="w-full min-w-0 [container-type:inline-size]">
             <h1
-              class="mt-2 font-bold font-bodoni uppercase whitespace-nowrap leading-[1.05] text-[length:min(10.5cqi,3.5rem)] text-neutral-100"
+              class="mt-2 font-extrabold font-bodoni uppercase whitespace-nowrap leading-[1.05] text-[length:min(10.5cqi,3.5rem)] text-neutral-100"
             >
               Edmark Tuazon
             </h1>
           </div>
           <h2
-            class="sr-only mt-3 text-base sm:text-lg font-medium font-poppins uppercase tracking-wider text-neutral-300"
+            class="mt-2 text-base sm:text-lg font-poppins uppercase tracking-wide text-neutral-100"
           >
             Web &amp; Email Campaign Developer
           </h2>
           <p
-            class="mt-2 text-[1.0625rem] leading-relaxed text-neutral-200 font-poppins"
+            class="mt-2 text-[1.0625rem] leading-relaxed font-light text-neutral-200 font-poppins"
           >
             I build custom static and dynamic websites with a focus on
             usability, performance, and responsive design. I also bring 3+ years
@@ -175,7 +175,9 @@ const stats = computed(() => [
               </div>
             </div>
           </div>
-          <p class="text-neutral-400 text-sm font-poppins">Find me online:</p>
+          <p class="text-neutral-400 text-sm font-poppins font-light">
+            Find me online
+          </p>
           <div class="flex items-center justify-center gap-3">
             <a
               v-for="social in socials"
@@ -199,7 +201,7 @@ const stats = computed(() => [
           class="flex justify-start items-center mb-8 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
         >
           <h3
-            class="text-neutral-100 tracking-wider uppercase font-bold font-bodoni text-2xl whitespace-wrap md:whitespace-nowrap"
+            class="text-neutral-100 tracking-wider uppercase font-extrabold font-bodoni text-2xl leading-snug whitespace-wrap md:whitespace-nowrap"
           >
             <SectionNumber number="01" /> / Here's what I work with
           </h3>
@@ -215,11 +217,11 @@ const stats = computed(() => [
               {{ category.title }}
             </h3>
             <p
-              class="mt-2.5 mb-4 text-[0.9375rem] leading-[1.65] font-poppins text-neutral-200"
+              class="mt-2.5 mb-4 text-[0.9375rem] leading-[1.65] font-poppins font-light text-neutral-200"
             >
               {{ category.blurb }}
             </p>
-            <ul class="font-poppins mt-auto flex flex-wrap gap-2">
+            <ul class="font-poppins font-light mt-auto flex flex-wrap gap-2">
               <li
                 v-for="item in category.tech"
                 :key="item"

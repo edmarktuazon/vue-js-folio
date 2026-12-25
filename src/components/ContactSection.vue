@@ -180,15 +180,15 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
       <div class="bg-neutral-900 p-5 md:p-12 rounded-xl">
         <div class="text-center mb-12 lg:mb-24">
           <h2
-            class="text-2xl md:text-3xl lg:text-5xl font-bold text-neutral-100 font-bodoni uppercase !leading-normal text-balance"
+            class="text-2xl md:text-3xl lg:text-5xl font-extrabold text-neutral-100 font-bodoni uppercase !leading-snug text-balance"
           >
-            Want to start a project? Let’s shape the web together
+            Want to start a project? <br />Let’s shape the web together
           </h2>
           <p
             class="mt-3 text-neutral-400 font-poppins text-base md:text-lg max-w-2xl mx-auto"
           >
-            Whether you need a quote or want to kick off a project. Let's talk.
-            I’m all ears.
+            Whether you need a quote or want to kick off a project. <br />
+            Let's talk. I’m all ears.
           </p>
         </div>
 
@@ -199,15 +199,24 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             class="min-w-0 space-y-4 flex items-center lg:items-start justify-center flex-col"
           >
             <p class="text-neutral-400 text-sm font-poppins">
-              <strong v-if="formData.type === 'quote'"
-                >Need a speedy estimate?</strong
+              <span v-if="formData.type === 'quote'" class="font-semibold">
+                Need a speedy estimate?</span
               >
-              <strong v-else>Have a project in mind?</strong>
-              {{
-                formData.type === "quote"
-                  ? "I’ll review your requirements and deliver a full quote within a day."
-                  : "Let’s refine your idea and execute it with purpose."
-              }}
+              <strong v-else class="font-semibold"
+                >Have a project in mind?</strong
+              >
+              {{ " " }}
+              <span
+                :class="
+                  formData.type === 'quote' ? 'font-light' : 'font-normal'
+                "
+              >
+                {{
+                  formData.type === "quote"
+                    ? "I’ll review your requirements and deliver a full quote within a day."
+                    : "Let’s refine your idea and execute it with purpose."
+                }}
+              </span>
             </p>
             <div
               class="flex p-1.5 sm:p-2 gap-1.5 sm:gap-2 bg-neutral-800 rounded-xl w-full max-w-md"
@@ -242,9 +251,9 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div class="text-center lg:text-left">
               <a
                 href="mailto:me.edmarktuazon@gmail.com"
-                class="text-neutral-400 underline text-sm font-poppins"
+                class="text-neutral-400 underline text-sm font-poppins font-light"
               >
-                Or reach out directly — I'm also available for a full-time role.
+                Or reach out directly via email: me.edmarktuazon@gmail.com
               </a>
             </div>
           </div>
@@ -263,7 +272,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div>
               <label
                 for="name"
-                class="block text-sm font-medium text-neutral-400 mb-2 font-poppins"
+                class="block text-sm font-medium text-neutral-400 mb-2 font-poppins font-light"
                 >Name</label
               >
               <input
@@ -272,7 +281,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 type="text"
                 required
                 :disabled="isSubmitting"
-                class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-300 font-poppins placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
+                class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-300 font-poppins font-light placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
                 placeholder="Juan Dela Cruz"
               />
             </div>
@@ -280,7 +289,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div>
               <label
                 for="email"
-                class="block text-sm font-medium text-neutral-400 mb-2 font-poppins"
+                class="block text-sm font-medium text-neutral-400 mb-2 font-poppins font-light"
                 >Email Address</label
               >
               <input
@@ -289,7 +298,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 type="email"
                 required
                 :disabled="isSubmitting"
-                class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-300 font-poppins placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
+                class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-300 font-poppins font-light placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
                 placeholder="you@example.com"
               />
             </div>
@@ -297,7 +306,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div>
               <label
                 for="message"
-                class="block text-sm font-medium text-neutral-300 mb-2 font-poppins"
+                class="block text-sm font-medium text-neutral-300 mb-2 font-poppins font-light"
               >
                 {{
                   formData.type === "quote" ? "Project Details" : "Your Idea"
@@ -309,7 +318,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 required
                 rows="14"
                 :disabled="isSubmitting"
-                class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-400 font-poppins placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
+                class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-400 font-poppins font-light placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
                 :placeholder="
                   formData.type === 'quote'
                     ? 'Briefly describe your project, timeline, and budget range...'
@@ -326,9 +335,9 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               :disabled="isSubmitting || !captchaToken"
               class="w-full py-4 bg-vermilion-orange uppercase font-poppins hover:bg-vermilion-orange/90 text-neutral-900 font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-400/50 transition active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
             >
-              <span v-if="isSubmitting" class="flex gap-2 items-center">
+              <span v-if="isSubmitting">
                 <svg
-                  class="animate-spin h-5 w-5"
+                  class="sr-only animate-spin h-5 w-5"
                   fill="none"
                   viewBox="0 0 24 24"
                 >
@@ -371,7 +380,9 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               </div>
             </transition>
 
-            <p class="text-xs text-neutral-400 font-poppins text-center mt-6">
+            <p
+              class="text-xs text-neutral-400 font-poppins font-light text-center mt-6"
+            >
               Your information is secure and never shared.
               <router-link
                 to="/privacy-policy"

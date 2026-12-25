@@ -24,7 +24,6 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
   "http://localhost:5000",
-  "https://nc11gx8k-5173.asse.devtunnels.ms",
 ];
 
 app.use(
