@@ -8,6 +8,7 @@ import CV from "../assets/docs/Edmark_Tuazon_CV.pdf";
 import SectionNumber from "@/components/SectionNumber.vue";
 import { reactive, toRefs, computed } from "vue";
 import { useMotionScrollAnim } from "@/composables/useMotion.js";
+import { vFadeUp } from "@/composables/useMotion.js";
 
 const { targetElHeroContent } = useMotionScrollAnim();
 
@@ -210,9 +211,10 @@ const stats = computed(() => [
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <article
+          <div
             v-for="category in workCategories"
             :key="category.title"
+            v-fade-up
             class="bg-neutral-900 border border-[#2a2b31] rounded-xl p-6 flex flex-col"
           >
             <h3 class="text-[1.1875rem] font-semibold text-neutral-400">
@@ -232,7 +234,7 @@ const stats = computed(() => [
                 {{ item }}
               </li>
             </ul>
-          </article>
+          </div>
         </div>
       </div>
 
