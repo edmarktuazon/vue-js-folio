@@ -10,6 +10,27 @@ import { reactive, toRefs, computed } from "vue";
 import { useMotionScrollAnim } from "@/composables/useMotion.js";
 import { vFadeUp } from "@/composables/useMotion.js";
 
+import TailwindCSSIcon from "@/components/icons/IconTailwindCSS.vue";
+import { markRaw } from "vue";
+
+const tailwindIcon = markRaw(TailwindCSSIcon);
+
+const techIcons = {
+  JavaScript: ["fab", "js"],
+  "Vue.js": ["fab", "vuejs"],
+  "Node.js": ["fab", "node-js"],
+  "Express.js": ["fas", "server"],
+  PHP: ["fab", "php"],
+  "Firebase/Supabase/MySQL": ["fas", "database"],
+  HTML: ["fab", "html5"],
+  CSS: ["fab", "css3-alt"],
+  "Acoustic (formerly IBM Silverpop)": ["fas", "envelope"],
+  "Jira (Atlassian)": ["fab", "jira"],
+  WordPress: ["fab", "wordpress"],
+  Wix: ["fab", "wix"],
+  "GoDaddy/Hostinger/Namecheap": ["fas", "globe"],
+};
+
 const { targetElHeroContent } = useMotionScrollAnim();
 
 const links = reactive({
@@ -59,7 +80,7 @@ const workCategories = [
     title: "CMS & Deployment",
     blurb:
       "Customizing and maintaining WordPress and Wix sites, including page components, images, and UI improvements, conduct website performance audits, and troubleshoot front-end issues to maintain site functionality and performance. Also conduct domain setup and deployment for seamless website launch.",
-    tech: ["WordPress", "Wix", "GoDaddy", "Namecheap", "Hostinger"],
+    tech: ["WordPress", "Wix", "GoDaddy/Hostinger/Namecheap"],
   },
 ];
 
@@ -112,13 +133,13 @@ const stats = computed(() => [
           </p>
           <div class="w-full min-w-0 [container-type:inline-size]">
             <h1
-              class="mt-2 font-extrabold font-bodoni uppercase whitespace-nowrap leading-[1.05] text-[length:min(10.5cqi,3.5rem)] text-neutral-100"
+              class="mt-2 font-extrabold font-bodoni uppercase whitespace-nowrap leading-[1.05] text-[length:min(10.5cqi,4rem)] text-neutral-100"
             >
               Edmark Tuazon
             </h1>
           </div>
           <h2
-            class="mt-2 text-base sm:text-lg font-poppins uppercase tracking-wide text-neutral-100"
+            class="text-base sm:text-lg font-poppins uppercase tracking-wide text-neutral-100"
           >
             Web &amp; Email Campaign Developer
           </h2>
@@ -203,11 +224,11 @@ const stats = computed(() => [
         <div
           class="flex justify-start items-center mb-8 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
         >
-          <h3
+          <h2
             class="text-neutral-100 tracking-wider uppercase font-extrabold font-bodoni text-2xl leading-snug whitespace-wrap md:whitespace-nowrap"
           >
             <SectionNumber number="01" /> / Here's what I work with
-          </h3>
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -221,7 +242,7 @@ const stats = computed(() => [
               {{ category.title }}
             </h3>
             <p
-              class="mt-2.5 mb-4 text-[0.9375rem] leading-[1.65] font-poppins font-light text-neutral-200"
+              class="mt-2 mb-4 text-[0.9375rem] leading-[1.65] font-poppins font-light text-neutral-200"
             >
               {{ category.blurb }}
             </p>
@@ -229,8 +250,19 @@ const stats = computed(() => [
               <li
                 v-for="item in category.tech"
                 :key="item"
-                class="text-[0.8125rem] text-neutral-400 bg-neutral-600 rounded-full px-3 py-1.5"
+                class="text-[0.8125rem] text-neutral-400 bg-neutral-600 rounded-full px-3 py-1.5 flex items-center gap-1"
               >
+                <component
+                  :is="tailwindIcon"
+                  v-if="item === 'Tailwind CSS'"
+                  class="w-3.5 h-3.5"
+                  aria-hidden="true"
+                />
+                <font-awesome-icon
+                  v-else
+                  :icon="techIcons[item] || ['fas', 'code']"
+                  class="w-3.5 h-3.5"
+                />
                 {{ item }}
               </li>
             </ul>

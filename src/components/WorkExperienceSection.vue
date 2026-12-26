@@ -55,11 +55,13 @@ const workExperiences = [
       <div
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
-        <h3
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-2xl md:text-3xl whitespace-wrap md:whitespace-nowrap"
-        >
-          <SectionNumber number="03" /> / Work experience
-        </h3>
+        <div class="@container">
+          <h2
+            class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-[length:min(7.3cqi,1.875rem)] lg:text-4xl whitespace-nowrap"
+          >
+            <SectionNumber number="03" /> / Work experience
+          </h2>
+        </div>
       </div>
 
       <div>

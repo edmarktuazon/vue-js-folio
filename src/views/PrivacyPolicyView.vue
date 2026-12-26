@@ -33,7 +33,7 @@ watch(() => route.hash, scrollToHash);
           class="text-neutral-200 font-bold text-4xl whitespace-wrap md:whitespace-nowrap"
         >
           <strong
-            class="font-bold text-neutral-400 font-bodoni my-4 ml-0 md:-ml-1 leading-none text-5xl"
+            class="font-bold text-neutral-100 uppercase font-bodoni my-4 ml-0 md:-ml-1 leading-none text-3xl md:text-4xl"
             >Privacy Policy</strong
           >
 

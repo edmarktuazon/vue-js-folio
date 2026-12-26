@@ -180,7 +180,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
       <div class="bg-neutral-900 p-5 md:p-12 rounded-xl">
         <div class="text-center mb-12 lg:mb-24">
           <h2
-            class="text-2xl md:text-3xl lg:text-5xl font-extrabold text-neutral-100 font-bodoni uppercase !leading-snug text-balance"
+            class="text-3xl lg:text-5xl tracking-wider font-extrabold text-neutral-100 font-bodoni uppercase !leading-snug text-balance"
           >
             Want to start a project? <br />Let’s shape the web together
           </h2>
@@ -318,9 +318,8 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 }}
               </label>
 
-              <p class="text-xs text-neutral-500 font-poppins font-light mb-3">
-                Feel free to edit this template below and add details about your
-                project.
+              <p class="text-xs text-neutral-400 font-poppins font-light mb-3">
+                Feel free to edit the text template below.
               </p>
 
               <textarea

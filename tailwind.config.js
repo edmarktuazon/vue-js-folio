@@ -1,12 +1,11 @@
 /* eslint-disable no-undef */
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: "class", // or 'media' or 'class'
   content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        bodoni: ["Bodoni Moda", "sans-serif"],
+        bodoni: ["Libre Bodoni", "sans-serif"],
         poppins: ["Poppins", "sans-serif"],
       },
       colors: {

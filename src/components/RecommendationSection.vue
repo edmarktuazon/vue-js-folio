@@ -56,7 +56,7 @@ const getInitials = (name) => {
         class="flex justify-start items-center mb-12 gap-3 relative leading-snug whitespace-normal lg:whitespace-nowrap after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h3
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-2xl md:text-3xl"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl md:text-4xl"
         >
           <SectionNumber number="04" /> / What clients say about working with me
         </h3>

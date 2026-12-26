@@ -1,6 +1,6 @@
-<template v-cloak>
+<template>
   <section
-    class="bg-neutral-800 min-h-[100svh] flex flex-col items-center justify-center px-6 py-10 md:py-20"
+    class="bg-neutral-800 min-h-[100dvh] flex flex-col items-center justify-center px-6 py-10 md:py-20"
   >
     <div class="flex justify-center flex-col items-center z-50">
       <h1
@@ -12,7 +12,7 @@
       <h2
         class="text-neutral-400 text-2xl md:text-3xl font-semibold mb-4 font-poppins"
       >
-        It's quite here
+        It's quiet here
       </h2>
 
       <p class="text-center font-poppins text-gray-500 max-w-lg mb-8">

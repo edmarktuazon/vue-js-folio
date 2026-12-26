@@ -238,11 +238,11 @@ const formatDescription = (description) => {
       <div
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
-        <h3
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-2xl leading-snug md:text-3xl whitespace-wrap md:whitespace-nowrap"
+        <h2
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-snug md:text-4xl whitespace-wrap md:whitespace-nowrap"
         >
           <SectionNumber number="02" /> / Featured projects I've built
-        </h3>
+        </h2>
       </div>
 
       <!-- project cards -->
@@ -370,7 +370,7 @@ const formatDescription = (description) => {
                     <div
                       v-for="(tech, index) in group.items"
                       :key="index"
-                      class="text-sm font-poppins font-light bg-neutral-600 text-neutral-400 px-2 py-1 rounded flex items-center gap-1"
+                      class="text-sm font-poppins font-light bg-neutral-600 text-neutral-400 px-3 py-1 rounded flex items-center gap-1"
                     >
                       <font-awesome-icon
                         v-if="Array.isArray(tech.icon)"
