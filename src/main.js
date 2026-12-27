@@ -36,6 +36,9 @@ import {
   faWordpress,
   faWix,
   faJira,
+  faInstagram,
+  faFacebook,
+  faLinkedinIn,
 } from "@fortawesome/free-brands-svg-icons";
 
 library.add(
@@ -63,7 +66,10 @@ library.add(
   faPhp,
   faWordpress,
   faWix,
-  faJira
+  faJira,
+  faInstagram,
+  faFacebook,
+  faLinkedinIn
 );
 
 const app = createApp(App);

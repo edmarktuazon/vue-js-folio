@@ -2,53 +2,41 @@
 import NavigationSection from "@/components/NavigationSection.vue";
 import FooterSection from "@/components/FooterSection.vue";
 
-import { onMounted, watch } from "vue";
-import { useRoute } from "vue-router";
-
-const route = useRoute();
-
-const scrollToHash = () => {
-  if (route.hash) {
-    const el = document.querySelector(route.hash);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  }
-};
-
-onMounted(scrollToHash);
-watch(() => route.hash, scrollToHash);
+const EMAIL = "me.edmarktuazon@gmail.com";
+const LAST_UPDATED = "December 25, 2026";
 </script>
 
 <template>
   <NavigationSection />
-  <div
+
+  <main
     class="bg-neutral-800 py-24 min-h-screen flex items-center justify-center font-poppins"
   >
     <div
-      class="mt-10 mx-auto px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[60%]"
+      class="mt-10 mx-auto px-4 md:px-8 lg:px-14 2xl:px-0 w-full z-50 xl:max-w-[80%] 2xl:max-w-[60%]"
     >
-      <div
-        class="flex justify-start items-center mb-16 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
+      <header
+        class="flex items-center mb-16 gap-3 after:hidden after:flex-1 after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
-        <h3
-          class="text-neutral-200 font-bold text-4xl whitespace-wrap md:whitespace-nowrap"
-        >
-          <strong
-            class="font-bold text-neutral-100 uppercase font-bodoni my-4 ml-0 md:-ml-1 leading-none text-3xl md:text-4xl"
-            >Privacy Policy</strong
+        <div>
+          <h1
+            class="text-neutral-100 font-bold uppercase font-bodoni text-3xl md:text-4xl"
           >
-
-          <br />
-          <span class="text-lg font-normal">Last Update December 25, 2026</span>
-        </h3>
-      </div>
+            Privacy Policy
+          </h1>
+          <p class="mt-2 text-lg text-neutral-200">
+            Last Updated {{ LAST_UPDATED }}
+          </p>
+        </div>
+      </header>
 
       <section class="mb-12">
         <h2 class="text-2xl font-semibold mb-4 text-neutral-400">
           1. Who I Am
         </h2>
         <p class="text-neutral-200 leading-relaxed">
-          Hello, I’m <strong>Edmark Tuazon</strong>, Web & Email Campaign
-          Developer, I'm from province of Cavite, Philippines. This is my
+          Hello, I’m <strong>Edmark Tuazon</strong>, a Web & Email Campaign
+          Developer from the province of Cavite, Philippines. This is my
           personal portfolio site. I care about your privacy — that’s why I keep
           things simple and honest.
         </p>
@@ -78,7 +66,7 @@ watch(() => route.hash, scrollToHash);
         <p class="text-neutral-200 leading-relaxed">
           I use your message <strong>only to reply to you</strong>. That’s it.
         </p>
-        <ul class="list-disc list-inside text-neutral-400 space-y-2 mt-4 ml-4">
+        <ul class="list-disc list-inside text-neutral-200 space-y-2 mt-4 ml-4">
           <li>I read it.</li>
           <li>I reply via email.</li>
           <li>I might keep it for reference if we work together.</li>
@@ -91,8 +79,7 @@ watch(() => route.hash, scrollToHash);
           4. Do I Share Your Data?
         </h2>
         <p class="text-neutral-200 leading-relaxed">
-          <strong>Nope. Never.</strong>
-          Your info stays between you and me.
+          <strong>Nope. Never.</strong> Your info stays between you and me.
         </p>
         <p class="text-neutral-200 leading-relaxed mt-4">
           Only exception: if the Philippine government legally requires it
@@ -107,11 +94,7 @@ watch(() => route.hash, scrollToHash);
         <p class="text-neutral-200 leading-relaxed">
           Your message comes through <strong>secure HTTPS</strong>. I receive it
           in my personal Gmail:
-          <a
-            href="mailto:me.edmarktuazon@gmail.com"
-            target="_blank"
-            class="underline"
-            >me.edmarktuazon@gmail.com</a
+          <a :href="`mailto:${EMAIL}`" class="underline">{{ EMAIL }}</a
           >.
         </p>
         <p class="text-neutral-200 leading-relaxed mt-4">
@@ -132,7 +115,6 @@ watch(() => route.hash, scrollToHash);
           <li>Tell me to delete it.</li>
           <li>Correct any wrong info.</li>
         </ul>
-        <p class="text-neutral-200 leading-relaxed mt-4"></p>
       </section>
 
       <section class="mb-12">
@@ -150,24 +132,26 @@ watch(() => route.hash, scrollToHash);
         </h2>
         <p class="text-neutral-200 leading-relaxed">
           Got questions? Worried? <br />
-          I’m just one email away
+          I’m just one email away:
           <a
-            href="mailto:me.edmarktuazon@gmail.com"
-            class="underline text-neutral-200 leading-relaxed pt-4 hover:text-vermilion-orange transition"
-            >me.edmarktuazon@gmail.com</a
-          >.
+            :href="`mailto:${EMAIL}`"
+            class="underline hover:text-vermilion-orange transition"
+          >
+            {{ EMAIL }}
+          </a>
         </p>
       </section>
-      <div class="flex items-center justify-center">
+
+      <div class="flex justify-center">
         <router-link
           to="/"
-          class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-vermilion-orange w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold transition-all duration-200 py-2.5 cursor-pointer"
+          class="bg-vermilion-orange text-center uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-vermilion-orange w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold transition-all duration-200 py-2.5"
         >
           Back to Home
         </router-link>
       </div>
     </div>
-  </div>
+  </main>
 
   <FooterSection />
 </template>

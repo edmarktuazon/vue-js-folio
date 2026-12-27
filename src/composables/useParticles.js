@@ -1,97 +1,120 @@
 import { onMounted, onBeforeUnmount } from "vue";
 
-const COLORS = ["#c1c1c1"];
+const COLOR = "#c1c1c1";
+const OPACITY = 0.15;
+const PARTICLE_COUNT = 110;
 const MOUSE_RADIUS = 100;
 const MOUSE_PUSH = 30;
+const EASING = 0.08;
+const OFFSCREEN = -9999;
 
-function startParticles() {
+const createDot = (width, height) => ({
+  x: Math.random() * width,
+  y: Math.random() * height,
+  r: 1 + Math.random(),
+  speed: 0.09 + Math.random() * 0.18,
+  ox: 0,
+  oy: 0,
+});
+
+const startParticles = () => {
   const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  const mouse = { x: OFFSCREEN, y: OFFSCREEN };
+
+  let width = 0;
+  let height = 0;
+  let dots = [];
+  let frame = null;
+
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText =
     "position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none";
   document.body.appendChild(canvas);
 
-  const ctx = canvas.getContext("2d");
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mouse = { x: -9999, y: -9999 };
-  let w, h, dots, frame;
-
-  function setup() {
+  const setup = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = w * ratio;
-    canvas.height = h * ratio;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const count = 110;
-    dots = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1 + Math.random() * 1,
-      speed: 0.09 + Math.random() * 0.18,
-      color: COLORS[i % COLORS.length],
-      ox: 0,
-      oy: 0,
-    }));
-  }
+    dots = Array.from({ length: PARTICLE_COUNT }, () =>
+      createDot(width, height)
+    );
+  };
 
-  function draw() {
-    cancelAnimationFrame(frame);
-    ctx.clearRect(0, 0, w, h);
-    ctx.globalAlpha = 0.15;
+  const getPush = ({ x, y }) => {
+    const dx = x - mouse.x;
+    const dy = y - mouse.y;
+    const distance = Math.hypot(dx, dy);
 
-    for (const p of dots) {
-      p.y -= p.speed;
-      if (p.y < -5) {
-        p.y = h + 5;
-        p.x = Math.random() * w;
-      }
+    if (distance === 0 || distance >= MOUSE_RADIUS) return { x: 0, y: 0 };
 
-      let tx = 0;
-      let ty = 0;
-      const dx = p.x - mouse.x;
-      const dy = p.y - mouse.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 0 && dist < MOUSE_RADIUS) {
-        const force = (1 - dist / MOUSE_RADIUS) * MOUSE_PUSH;
-        tx = (dx / dist) * force;
-        ty = (dy / dist) * force;
-      }
-      p.ox += (tx - p.ox) * 0.08;
-      p.oy += (ty - p.oy) * 0.08;
+    const force = (1 - distance / MOUSE_RADIUS) * MOUSE_PUSH;
+    return { x: (dx / distance) * force, y: (dy / distance) * force };
+  };
 
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x + p.ox, p.y + p.oy, p.r, 0, Math.PI * 2);
-      ctx.fill();
+  const updateDot = (dot) => {
+    dot.y -= dot.speed;
+
+    if (dot.y < -5) {
+      dot.y = height + 5;
+      dot.x = Math.random() * width;
     }
 
-    if (!still) frame = requestAnimationFrame(draw);
-  }
+    const push = getPush(dot);
+    dot.ox += (push.x - dot.ox) * EASING;
+    dot.oy += (push.y - dot.oy) * EASING;
+  };
 
-  function onResize() {
+  const drawDot = ({ x, y, ox, oy, r }) => {
+    ctx.beginPath();
+    ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  const draw = () => {
+    cancelAnimationFrame(frame);
+    ctx.clearRect(0, 0, width, height);
+    ctx.globalAlpha = OPACITY;
+    ctx.fillStyle = COLOR;
+
+    dots.forEach((dot) => {
+      updateDot(dot);
+      drawDot(dot);
+    });
+
+    if (!reducedMotion) frame = requestAnimationFrame(draw);
+  };
+
+  const onResize = () => {
     setup();
     draw();
-  }
+  };
 
-  function onMouseMove(e) {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  }
+  const onMouseMove = ({ clientX, clientY }) => {
+    mouse.x = clientX;
+    mouse.y = clientY;
+  };
 
-  function onMouseLeave() {
-    mouse.x = -9999;
-    mouse.y = -9999;
-  }
+  const onMouseLeave = () => {
+    mouse.x = OFFSCREEN;
+    mouse.y = OFFSCREEN;
+  };
 
   window.addEventListener("resize", onResize);
-  if (!still) {
+
+  if (!reducedMotion) {
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", onMouseLeave);
   }
-  setup();
-  draw();
+
+  onResize();
 
   return () => {
     cancelAnimationFrame(frame);
@@ -100,12 +123,14 @@ function startParticles() {
     document.documentElement.removeEventListener("mouseleave", onMouseLeave);
     canvas.remove();
   };
-}
+};
 
-export function useParticles() {
+export const useParticles = () => {
   let stop;
+
   onMounted(() => {
     stop = startParticles();
   });
+
   onBeforeUnmount(() => stop?.());
-}
+};

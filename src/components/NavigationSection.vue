@@ -1,7 +1,6 @@
 <script setup>
-// import CV from "../assets/docs/edmarktuazon-cv.pdf";
-import { ref } from "vue";
-import { useRouter, useRoute } from "vue-router";
+import { nextTick, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 
 const router = useRouter();
 const route = useRoute();
@@ -12,34 +11,26 @@ const navLinks = [
   { label: "Portfolios", href: "#portfolios" },
   { label: "Experience", href: "#work" },
   { label: "Testimonials", href: "#recommendations" },
-  { label: "Project Inquiry", href: "#contact" },
+  { label: "Project Inquiry", href: "#project-inquiry" },
 ];
 
 const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value;
 };
 
-const scrollToSection = (hash) => {
-  const el = document.querySelector(hash);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-  }
-};
-
-const goToSection = (hash) => {
+const closeMenu = () => {
   isMenuOpen.value = false;
-
-  if (route.path === "/") {
-    scrollToSection(hash);
-  } else {
-    router.push({ path: "/", hash }).then(() => {
-      setTimeout(() => scrollToSection(hash), 100);
-    });
-  }
 };
 
-const handleClick = (href) => {
-  goToSection(href);
+const goToSection = async (hash) => {
+  closeMenu();
+
+  if (route.path !== "/") {
+    await router.push({ path: "/", hash });
+    await nextTick();
+  }
+
+  document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
 };
 </script>
 
@@ -47,46 +38,58 @@ const handleClick = (href) => {
   <header class="fixed top-0 w-full z-[999] bg-neutral-800">
     <nav class="px-4 md:px-24">
       <div class="flex justify-between items-center py-6">
-        <!-- Logo -->
-        <router-link to="/" class="z-50">
+        <!-- logo -->
+        <router-link to="/" class="z-50" @click="closeMenu">
           <span
             class="text-neutral-400 font-bold text-sm lg:text-base font-poppins"
-            >DevelopedByEd</span
           >
+            DevelopedByEd
+          </span>
         </router-link>
 
-        <!-- Desktop Nav -->
+        <!-- desktop nav -->
         <ul class="font-poppins hidden lg:flex gap-8 items-center">
           <li v-for="link in navLinks" :key="link.href">
             <a
               :href="link.href"
-              @click.prevent="handleClick(link.href)"
-              class="text-neutral-400 leading-relaxed hover:text-vermilion-orange transition-all cursor-pointer"
+              class="text-neutral-400 leading-relaxed hover:text-vermilion-orange transition"
+              @click.prevent="goToSection(link.href)"
             >
               {{ link.label }}
             </a>
           </li>
         </ul>
 
-        <!-- Burger -->
-        <div class="lg:hidden cursor-pointer z-50" @click="toggleMenu">
-          <span class="block bg-neutral-200 h-[2px] w-5 rounded mb-1"></span>
-          <span class="block bg-neutral-200 h-[2px] w-5 rounded mb-1"></span>
-          <span class="block bg-neutral-200 h-[2px] w-5 rounded"></span>
-        </div>
+        <!-- burger -->
+        <button
+          type="button"
+          class="lg:hidden flex flex-col gap-1 z-50"
+          :aria-expanded="isMenuOpen"
+          :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
+          aria-controls="mobile-menu"
+          @click="toggleMenu"
+        >
+          <span
+            v-for="line in 3"
+            :key="line"
+            class="block bg-neutral-200 h-[2px] w-5 rounded"
+            aria-hidden="true"
+          ></span>
+        </button>
       </div>
 
-      <!-- Mobile Menu -->
+      <!-- mobile menu -->
       <transition name="fade">
         <ul
           v-if="isMenuOpen"
+          id="mobile-menu"
           class="text-xl font-poppins lg:hidden fixed inset-0 bg-neutral-900 flex flex-col items-center justify-center gap-12"
         >
           <li v-for="link in navLinks" :key="link.href">
             <a
               :href="link.href"
-              @click.prevent="handleClick(link.href)"
-              class="text-neutral-400 leading-relaxed uppercase font-bold hover:text-vermilion-orange cursor-pointer"
+              class="text-neutral-400 leading-relaxed uppercase font-bold hover:text-vermilion-orange"
+              @click.prevent="goToSection(link.href)"
             >
               {{ link.label }}
             </a>
@@ -98,14 +101,11 @@ const handleClick = (href) => {
 </template>
 
 <style scoped>
-html {
-  scroll-behavior: smooth;
-}
-
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.3s ease;
 }
+
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;

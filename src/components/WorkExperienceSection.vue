@@ -1,7 +1,7 @@
 <script setup>
-import EvokePlcLogo from "../assets/images/company-logo/evoke.svg";
-import TeamholixLogo from "../assets/images/company-logo/teamholix.jpg";
-import LinkHelpers from "../assets/images/company-logo/linkhelpers.jfif";
+import evokeLogo from "@/assets/images/company-logo/evoke.svg";
+import teamholixLogo from "@/assets/images/company-logo/teamholix.jpg";
+import linkHelpersLogo from "@/assets/images/company-logo/linkhelpers.jfif";
 import SectionNumber from "@/components/SectionNumber.vue";
 import { vFadeUp } from "@/composables/useMotion.js";
 
@@ -11,35 +11,37 @@ const workExperiences = [
     role: "HTML Email Campaign Developer",
     company:
       "WHG Customer Services Philippines Inc. / evoke plc - Full-Time Hybrid",
-    logo: EvokePlcLogo,
-    description: `Part of the Marketing Technology team, supporting the development and execution of targeted B2B and B2C marketing campaigns across global gaming and entertainment brands, working closely with CRM and QA teams to get every campaign tested and ready before launch.
- <br /><br />
-• Customize and implement legacy HTML/CSS email templates for each brand. Deploy CRM-approved templates to Acoustic (formerly IBM Watson Campaign Automation, Silverpop) for template ID creation and internal testing.
-<br /><br />
-•  Customize and implement site-wide HTML/CSS pop-up message templates for each brand's website. Configure CRM-approved templates in the in-house Online Message Group (OMG) system to generate unique template IDs.
-<br /><br />
-• Create and implement SMS and Push notification content for each brand through the in-house UCC Admin system, configuring sender name, language, message body, and ID generation.`,
+    logo: evokeLogo,
+    summary:
+      "Part of the Marketing Technology team, supporting the development and execution of targeted B2B and B2C marketing campaigns across global gaming and entertainment brands, working closely with CRM and QA teams to get every campaign tested and ready before launch.",
+    duties: [
+      "Customize and implement legacy HTML/CSS email templates for each brand. Deploy CRM-approved templates to Acoustic (formerly IBM Watson Campaign Automation, Silverpop) for template ID creation and internal testing.",
+      "Customize and implement site-wide HTML/CSS pop-up message templates for each brand's website. Configure CRM-approved templates in the in-house Online Message Group (OMG) system to generate unique template IDs.",
+      "Create and implement SMS and push notification content for each brand through the in-house UCC Admin system, configuring sender name, language, message body, and ID generation.",
+    ],
   },
   {
     period: "January 2026 - July 2026",
     role: "WordPress & Wix Developer (Support)",
     company: "Link Helpers SEO & Web Design Phoenix - Freelance Remote",
-    logo: LinkHelpers,
-    description: `
-    Supporting the Web, SEO team and Owner & Chief Strategist by maintaining, troubleshooting, and optimizing existing websites.
-<br /><br />
-• Perform website maintenance for WordPress and Wix websites, including components, images, and layout updates, conduct website performance audits using Google Page Speed Insights and troubleshoot front-end issues to maintain site functionality and performance.`,
+    logo: linkHelpersLogo,
+    summary:
+      "Supporting the Web and SEO teams and the Owner & Chief Strategist by maintaining, troubleshooting, and optimizing existing websites.",
+    duties: [
+      "Perform website maintenance for WordPress and Wix websites, including component, image, and layout updates. Conduct website performance audits using Google PageSpeed Insights and troubleshoot front-end issues to maintain site functionality and performance.",
+    ],
   },
   {
     period: "February 2022 - March 2025",
     role: "Frontend Web Developer",
     company: "Teamholix Communication Design Inc. - Contract Remote",
-    logo: TeamholixLogo,
-    description: `Work closely with the Owner and Web Designer team to develop responsive web interfaces by translating UI/UX designs into functional websites, followed by deployment, testing, debugging, and performance optimization.
-<br /><br />
-• Convert Adobe XD UI/UX designs into fully functional web interfaces using HTML5, CSS3, Tailwind CSS/Bootstrap5, and vanilla JavaScript, with PHP includes for modular website structuring.
-<br /><br />
-• Deploy and maintain websites via FTP, performing UI testing, debugging, and optimization to ensure layout consistency, performance, responsiveness, and overall quality.`,
+    logo: teamholixLogo,
+    summary:
+      "Worked closely with the Owner and Web Designer team to develop responsive web interfaces by translating UI/UX designs into functional websites, followed by deployment, testing, debugging, and performance optimization.",
+    duties: [
+      "Converted Adobe XD UI/UX designs into fully functional web interfaces using HTML5, CSS3, Tailwind CSS/Bootstrap 5, and vanilla JavaScript, with PHP includes for modular website structuring.",
+      "Deployed and maintained websites via FTP, performing UI testing, debugging, and optimization to ensure layout consistency, performance, responsiveness, and overall quality.",
+    ],
   },
 ];
 </script>
@@ -50,74 +52,61 @@ const workExperiences = [
     class="bg-neutral-800 py-12 lg:py-24 min-h-screen grid place-items-center"
   >
     <div
-      class="px-4 md:px-8 mx-auto relative lg:px-14 2xl:px-0 w-full z-50 lg:w-full xl:max-w-[80%] 2xl:max-w-[65%]"
+      class="px-4 md:px-8 mx-auto relative lg:px-14 2xl:px-0 w-full z-50 xl:max-w-[80%] 2xl:max-w-[65%]"
     >
       <div
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h2
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-snug md:text-4xl whitespace-wrap md:whitespace-nowrap"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-snug md:text-4xl whitespace-normal md:whitespace-nowrap"
         >
           <SectionNumber number="03" /> / Work experience
         </h2>
       </div>
 
-      <div>
-        <div
-          v-for="(work, index) in workExperiences"
-          :key="index"
-          class="flex flex-col md:flex-row rounded-lg hover:bg-neutral-800/50 transition-colors"
-        >
-          <!-- <div
-            class="hidden md:flex flex-col w-48 text-sm font-medium text-accent-blue uppercase tracking-wider"
+      <!-- work description -->
+      <article
+        v-for="(work, index) in workExperiences"
+        :key="work.company"
+        class="flex flex-col sm:flex-row items-start gap-5 w-full"
+      >
+        <img
+          :src="work.logo"
+          :alt="`${work.company} logo`"
+          class="shrink-0 h-20 w-[5.25rem] object-contain"
+        />
+
+        <div class="flex-1">
+          <span
+            class="text-xs font-poppins font-light text-vermilion-orange uppercase tracking-wider"
           >
             {{ work.period }}
-          </div> -->
-          <!-- <div class="hidden md:block w-[0.125rem] bg-neutral-700"></div> -->
-          <div class="flex flex-col sm:flex-row items-start gap-5 w-full">
-            <div v-if="work.logo" class="flex-shrink-0">
-              <img
-                :src="work.logo"
-                :alt="`${work.company} logo`"
-                class="h-20 w-[5.25rem] object-fill"
-              />
-              <!-- <div
-                class="block md:hidden text-xs font-medium text-accent-blue uppercase tracking-wider"
-              >
-                {{ work.period }}
-              </div> -->
-            </div>
-            <div class="flex-1">
-              <div class="flex flex-col items-start gap-2">
-                <div class="grid grid-cols-1 gap-2">
-                  <span
-                    class="text-xs font-poppins font-light text-vermilion-orange uppercase tracking-wider"
-                    v-html="work.period"
-                  ></span>
+          </span>
+          <h3
+            class="mt-2 text-xl font-bold font-poppins text-neutral-400 leading-tight"
+          >
+            {{ work.role }}
+          </h3>
+          <p class="mt-2 text-neutral-400 font-medium font-poppins">
+            {{ work.company }}
+          </p>
 
-                  <h4
-                    class="text-xl font-bold font-poppins text-neutral-400 leading-tight"
-                  >
-                    {{ work.role }}
-                  </h4>
-                </div>
-                <h5 class="text-neutral-400 font-medium font-poppins">
-                  {{ work.company }}
-                </h5>
-              </div>
-
-              <p
-                class="mt-3 text-neutral-200 font-poppins font-light leading-relaxed"
-                v-fade-up
-                v-html="work.description"
-              ></p>
-              <div class="my-10" v-if="index !== workExperiences.length - 1">
-                <span class="w-full h-[0.0625rem] bg-neutral-900 block"></span>
-              </div>
-            </div>
+          <div
+            v-fade-up
+            class="mt-3 text-neutral-200 font-poppins font-light leading-relaxed"
+          >
+            <p>{{ work.summary }}</p>
+            <ul class="mt-4 list-disc pl-5 space-y-4">
+              <li v-for="duty in work.duties" :key="duty">{{ duty }}</li>
+            </ul>
           </div>
+
+          <hr
+            v-if="index !== workExperiences.length - 1"
+            class="my-10 border-neutral-900"
+          />
         </div>
-      </div>
+      </article>
     </div>
   </section>
 </template>

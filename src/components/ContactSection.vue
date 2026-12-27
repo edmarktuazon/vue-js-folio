@@ -1,50 +1,94 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { useMotionScrollAnim } from "@/composables/useMotion.js";
 
 const { targetElContact } = useMotionScrollAnim();
 
-const formData = ref({
+const RECAPTCHA_SITE_KEY = "6LcHH04uAAAAAHvTyERXItGeZwqAptSRr2bfS3cj";
+const API_URL = import.meta.env.PROD
+  ? "https://deved-api.onrender.com"
+  : "http://localhost:5000";
+
+const formTypes = [
+  { value: "quote", label: "Get a Quote" },
+  { value: "project", label: "Start a Project" },
+];
+
+const templates = {
+  quote: `Hi Edmark,
+
+I’d like to request a project quotation. Here are the details:
+
+Project Type:
+Key Features:
+Budget (Optional):
+Additional Details:
+
+Looking forward to your estimate.`,
+  project: `Hi Edmark,
+
+I have an exciting project idea that I’d love to bring to life with your expertise. Here are the details:
+
+Key Features:
+Budget (Optional):
+Timeline:
+Additional Details:
+
+Looking forward to discussing the next steps.`,
+};
+
+const createForm = () => ({
   name: "",
   email: "",
   message: "",
   type: "quote",
   honeypot: "",
 });
-const isSubmitting = ref(false);
-const submitMessage = ref("");
-const isSuccess = ref(false);
-let timeoutId = null;
-const submitTime = ref(0);
 
-// reCAPTCHA v2 checkbox
-const RECAPTCHA_SITE_KEY = "6LcHH04uAAAAAHvTyERXItGeZwqAptSRr2bfS3cj";
+const formData = ref(createForm());
+const isSubmitting = ref(false);
+const isSuccess = ref(false);
+const submitMessage = ref("");
 const captchaEl = ref(null);
 const captchaToken = ref("");
+
 let widgetId = null;
+let timeoutId = null;
+let mountedAt = 0;
 
-function loadRecaptcha() {
-  return new Promise((resolve, reject) => {
-    if (window.grecaptcha?.render) return resolve();
+const setFormType = (type) => {
+  const name = formData.value.name.trim();
+  const closing = name ? `\n\nThanks,\n${name}` : "\n\nThanks!";
 
-    window.onRecaptchaLoad = () => resolve();
+  formData.value.type = type;
+  formData.value.message = `${templates[type]}${closing}`;
+};
 
-    if (!document.getElementById("recaptcha-script")) {
-      const script = document.createElement("script");
-      script.id = "recaptcha-script";
-      script.src =
-        "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit";
-      script.async = true;
-      script.onerror = () => {
-        script.remove();
-        reject(new Error("reCAPTCHA failed to load"));
-      };
-      document.head.appendChild(script);
+// reCAPTCHA v2 checkbox only
+const loadRecaptcha = () =>
+  new Promise((resolve, reject) => {
+    if (window.grecaptcha?.render) {
+      resolve();
+      return;
     }
-  });
-}
 
-async function renderCaptcha() {
+    window.onRecaptchaLoad = resolve;
+
+    if (document.getElementById("recaptcha-script")) return;
+
+    const script = document.createElement("script");
+    script.id = "recaptcha-script";
+    script.src =
+      "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit";
+    script.async = true;
+    script.onerror = () => {
+      script.remove();
+      reject(new Error("reCAPTCHA failed to load"));
+    };
+    document.head.appendChild(script);
+  });
+
+const renderCaptcha = async () => {
   try {
     await loadRecaptcha();
     if (!captchaEl.value || widgetId !== null) return;
@@ -57,78 +101,37 @@ async function renderCaptcha() {
       "expired-callback": () => (captchaToken.value = ""),
       "error-callback": () => (captchaToken.value = ""),
     });
-  } catch (err) {
-    console.error(err);
+  } catch (error) {
+    console.error(error);
     submitMessage.value =
       "Verification failed to load. Please refresh the page.";
   }
-}
-
-function resetCaptcha() {
-  captchaToken.value = "";
-  if (widgetId !== null) window.grecaptcha.reset(widgetId);
-}
-
-const setFormType = (type) => {
-  formData.value.type = type;
-  const name = formData.value.name.trim();
-  const closing = name ? `\n\nThanks,\n${name}` : "\n\nThanks!";
-
-  formData.value.message =
-    type === "quote"
-      ? `Hi Edmark,
-
-I’d like to request a project quotation. Here are the details:
-
-Project Type:
-Key Features:
-Budget (Optional):
-Additional Details:
-
-Looking forward to your estimate.${closing}`
-      : `Hi Edmark,
-
-I have an exciting project idea that I’d love to bring to life with your expertise. Here are the details:
-
-Key Features:
-Budget (Optional):
-Timeline:
-Additional Details:
-
-Looking forward to discussing the next steps.${closing}`;
 };
 
-onMounted(() => {
-  submitTime.value = Date.now();
-  setFormType("quote");
-  renderCaptcha();
-});
+const resetCaptcha = () => {
+  captchaToken.value = "";
+  if (widgetId !== null) window.grecaptcha.reset(widgetId);
+};
+
+const getValidationError = () => {
+  if (formData.value.honeypot) return "Spam detected. Please try again.";
+  if (Date.now() - mountedAt < 3000) {
+    return "Please take a moment to fill out the form.";
+  }
+  if (!captchaToken.value) return "Please confirm that you’re not a robot.";
+  return "";
+};
 
 const submitForm = async () => {
-  isSuccess.value = false;
-  submitMessage.value = "";
   clearTimeout(timeoutId);
+  isSuccess.value = false;
+  submitMessage.value = getValidationError();
+  if (submitMessage.value) return;
 
-  if (formData.value.honeypot) {
-    submitMessage.value = "Spam detected. Please try again.";
-    return;
-  }
-  if (Date.now() - submitTime.value < 3000) {
-    submitMessage.value = "Please take a moment to fill out the form.";
-    return;
-  }
-  if (!captchaToken.value) {
-    submitMessage.value = "Please confirm that you’re not a robot.";
-    return;
-  }
   isSubmitting.value = true;
 
-  const API_URL = import.meta.env.PROD
-    ? "https://deved-api.onrender.com"
-    : "http://localhost:5000";
-
   try {
-    const res = await fetch(`${API_URL}/send-email`, {
+    const response = await fetch(`${API_URL}/send-email`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -136,27 +139,22 @@ const submitForm = async () => {
         captchaToken: captchaToken.value,
       }),
     });
-    const data = await res.json();
+    const data = await response.json();
 
-    if (data.success) {
-      isSuccess.value = true;
-      submitMessage.value =
-        "Got your message! I’ll get back to you at the earliest opportunity.";
-      formData.value = {
-        name: "",
-        email: "",
-        message: "",
-        type: "quote",
-        honeypot: "",
-      };
-      setFormType("quote");
-      timeoutId = setTimeout(() => (submitMessage.value = ""), 6000);
-    } else {
+    if (!data.success) {
       submitMessage.value =
         data.message || "Failed to send. Please try again later.";
+      return;
     }
-  } catch (err) {
-    console.error("Frontend fetch error:", err);
+
+    isSuccess.value = true;
+    submitMessage.value =
+      "Got your message! I’ll get back to you at the earliest opportunity.";
+    formData.value = createForm();
+    setFormType("quote");
+    timeoutId = setTimeout(() => (submitMessage.value = ""), 6000);
+  } catch (error) {
+    console.error("Frontend fetch error:", error);
     submitMessage.value =
       "Network error. Please check your connection and try again.";
   } finally {
@@ -165,7 +163,13 @@ const submitForm = async () => {
   }
 };
 
-onUnmounted(() => timeoutId && clearTimeout(timeoutId));
+onMounted(() => {
+  mountedAt = Date.now();
+  setFormType("quote");
+  renderCaptcha();
+});
+
+onUnmounted(() => clearTimeout(timeoutId));
 </script>
 
 <template>
@@ -174,8 +178,8 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
     class="bg-neutral-800 py-12 lg:py-24 min-h-screen grid grid-cols-1 place-items-center"
   >
     <div
-      class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full min-w-0 z-50 xl:max-w-[80%] 2xl:max-w-[65%]"
       ref="targetElContact"
+      class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full min-w-0 z-50 xl:max-w-[80%] 2xl:max-w-[65%]"
     >
       <div class="bg-neutral-900 p-5 md:p-12 rounded-xl">
         <div class="text-center mb-12 lg:mb-24">
@@ -195,78 +199,65 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
         <div
           class="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-start"
         >
+          <!--  left side -->
           <div
-            class="min-w-0 space-y-4 flex items-center lg:items-start justify-center flex-col"
+            class="min-w-0 space-y-4 flex flex-col items-center lg:items-start justify-center"
           >
             <p class="text-neutral-400 text-base font-poppins">
-              <span v-if="formData.type === 'quote'" class="font-semibold">
-                Need a speedy estimate?</span
-              >
-              <strong v-else class="font-semibold"
-                >Have a project in mind?</strong
-              >
-              {{ " " }}
-              <span
-                :class="
-                  formData.type === 'quote' ? 'font-light' : 'font-normal'
-                "
-              >
-                {{
-                  formData.type === "quote"
-                    ? "I’ll review your requirements and deliver a full quote within a day."
-                    : "Let’s refine your idea and execute it with purpose."
-                }}
-              </span>
+              <template v-if="formData.type === 'quote'">
+                <strong class="font-semibold">Need a speedy estimate?</strong>
+                <span class="font-light">
+                  I’ll review your requirements and deliver a full quote within
+                  a day.
+                </span>
+              </template>
+              <template v-else>
+                <strong class="font-semibold">Have a project in mind?</strong>
+                <span>
+                  Let’s refine your idea and execute it with purpose.</span
+                >
+              </template>
             </p>
+
             <div
               class="flex p-1.5 sm:p-2 gap-1.5 sm:gap-2 bg-neutral-800 rounded-xl w-full max-w-lg"
             >
               <button
+                v-for="formType in formTypes"
+                :key="formType.value"
                 type="button"
-                @click="setFormType('quote')"
                 class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg transition"
                 :class="
-                  formData.type === 'quote'
+                  formData.type === formType.value
                     ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
                     : 'text-neutral-200'
                 "
-                :aria-pressed="formData.type === 'quote'"
+                :aria-pressed="formData.type === formType.value"
+                @click="setFormType(formType.value)"
               >
-                Get a Quote
-              </button>
-              <button
-                type="button"
-                @click="setFormType('project')"
-                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg transition"
-                :class="
-                  formData.type === 'project'
-                    ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
-                    : 'text-neutral-200'
-                "
-                :aria-pressed="formData.type === 'project'"
-              >
-                Start a Project
+                {{ formType.label }}
               </button>
             </div>
-            <div class="text-center lg:text-left">
-              <a
-                href="mailto:me.edmarktuazon@gmail.com"
-                class="text-neutral-400 underline text-base font-poppins font-light hover:text-vermilion-orange transition"
-              >
-                Or reach out directly via email: me.edmarktuazon@gmail.com
-              </a>
-            </div>
+
+            <a
+              href="mailto:me.edmarktuazon@gmail.com"
+              class="text-center lg:text-left text-neutral-400 underline text-base font-poppins font-light hover:text-vermilion-orange transition"
+            >
+              Or reach out directly via email: me.edmarktuazon@gmail.com
+            </a>
           </div>
 
-          <!-- form -->
+          <!--  form (right side) -->
           <form
-            @submit.prevent="submitForm"
             class="min-w-0 space-y-6 bg-neutral-800 p-4 md:p-8 rounded-2xl border border-neutral-700"
+            @submit.prevent="submitForm"
           >
             <input
               v-model="formData.honeypot"
               type="text"
               class="hidden"
+              tabindex="-1"
+              autocomplete="off"
               aria-hidden="true"
             />
 
@@ -281,6 +272,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 id="name"
                 v-model="formData.name"
                 type="text"
+                autocomplete="name"
                 required
                 :disabled="isSubmitting"
                 class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-300 font-poppins font-light placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
@@ -291,7 +283,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <div>
               <label
                 for="email"
-                class="block text-base text-neutral-400 mb-2 font-poppins font-light"
+                class="block text-base font-light text-neutral-400 mb-2 font-poppins"
               >
                 Email Address
               </label>
@@ -299,6 +291,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                 id="email"
                 v-model="formData.email"
                 type="email"
+                autocomplete="email"
                 required
                 :disabled="isSubmitting"
                 class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-300 font-poppins font-light placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
@@ -317,11 +310,9 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
                     : "Project Brief"
                 }}
               </label>
-
               <p class="text-xs text-neutral-400 font-poppins font-light mb-3">
                 Feel free to edit the text template below.
               </p>
-
               <textarea
                 id="message"
                 v-model="formData.message"
@@ -337,56 +328,36 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
             <button
               type="submit"
               :disabled="isSubmitting || !captchaToken"
-              class="w-full py-4 bg-vermilion-orange uppercase font-poppins border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-vermilion-orange text-neutral-900 font-bold rounded-lg transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+              class="w-full py-4 bg-vermilion-orange uppercase font-poppins border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-vermilion-orange text-neutral-900 font-bold rounded-lg transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shadow-md"
             >
-              <span v-if="isSubmitting">
-                <svg
-                  class="sr-only animate-spin h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    class="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    stroke-width="4"
-                  ></circle>
-                  <path
-                    class="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8v8z"
-                  ></path>
-                </svg>
-                Sending...
-              </span>
-
-              <span v-else>
+              <template v-if="isSubmitting">Sending...</template>
+              <template v-else>
                 {{
                   formData.type === "quote"
                     ? "Request Free Quote"
                     : "Send Project Idea"
                 }}
-              </span>
+              </template>
             </button>
 
-            <transition name="slide-fade">
-              <div
-                v-if="submitMessage"
-                :class="[
-                  'p-4 rounded-xl text-base font-light text-center font-poppins border',
-                  isSuccess
-                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                    : 'bg-red-500/10 text-red-400 border-red-500/30',
-                ]"
-              >
-                {{ submitMessage }}
-              </div>
-            </transition>
+            <div aria-live="polite">
+              <transition name="slide-fade">
+                <div
+                  v-if="submitMessage"
+                  class="p-4 rounded-xl text-base font-light text-center font-poppins border"
+                  :class="
+                    isSuccess
+                      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                      : 'bg-red-500/10 text-red-400 border-red-500/30'
+                  "
+                >
+                  {{ submitMessage }}
+                </div>
+              </transition>
+            </div>
 
             <p
-              class="text-xs text-neutral-400 font-poppins font-light text-center mt-6"
+              class="text-xs text-neutral-400 font-poppins font-light text-center"
             >
               Your details are kept private and used only for communication.
               <router-link
@@ -408,6 +379,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
 .slide-fade-leave-active {
   transition: all 0.4s ease;
 }
+
 .slide-fade-enter-from,
 .slide-fade-leave-to {
   opacity: 0;
