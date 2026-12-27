@@ -98,7 +98,7 @@ const recommendations = [
               :href="rec.linkedin"
               target="_blank"
               rel="noopener noreferrer"
-              class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-neutral-900 border border-neutral-600 text-neutral-400 transition hover:bg-vermilion-orange hover:!text-white focus-visible:outline focus-visible:outline-2"
+              class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-neutral-900 border border-neutral-600 text-neutral-400 transition hover:bg-vermilion-orange hover:text-neutral-800 focus-visible:outline focus-visible:outline-2"
               aria-label="View on LinkedIn"
               title="View on LinkedIn"
             >

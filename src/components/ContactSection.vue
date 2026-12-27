@@ -174,14 +174,14 @@ onUnmounted(() => clearTimeout(timeoutId));
 
 <template>
   <section
-    id="contact"
+    id="project-inquiry"
     class="bg-neutral-800 py-12 lg:py-24 min-h-screen grid grid-cols-1 place-items-center"
   >
     <div
       ref="targetElContact"
       class="px-4 md:px-8 lg:px-14 2xl:px-0 w-full min-w-0 z-50 xl:max-w-[80%] 2xl:max-w-[65%]"
     >
-      <div class="bg-neutral-900 p-5 md:p-12 rounded-xl">
+      <div class="bg-neutral-900 p-6 md:p-12 rounded-xl">
         <div class="text-center mb-12 lg:mb-24">
           <h2
             class="text-3xl lg:text-5xl tracking-wider font-extrabold text-neutral-100 font-bodoni uppercase !leading-snug text-balance"
@@ -189,21 +189,16 @@ onUnmounted(() => clearTimeout(timeoutId));
             Want to start a project? <br />Let’s shape the web together
           </h2>
           <p
-            class="mt-3 text-neutral-400 font-poppins text-base md:text-lg max-w-2xl mx-auto"
+            class="mt-3 text-neutral-400 font-poppins text-base md:text-lg mx-auto"
           >
-            Whether you need a quote or want to kick off a project. <br />
-            Let's talk. I’m all ears.
+            Whether you need a quote or want to kick off a project. Let's talk.
+            I’m all ears.
           </p>
         </div>
-
-        <div
-          class="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-start"
-        >
-          <!--  left side -->
-          <div
-            class="min-w-0 space-y-4 flex flex-col items-center lg:items-start justify-center"
-          >
-            <p class="text-neutral-400 text-base font-poppins">
+        <div class="w-full max-w-2xl mx-auto flex flex-col">
+          <!-- header -->
+          <div class="w-full flex flex-col items-center gap-6 text-center">
+            <div class="text-neutral-400 text-base font-poppins">
               <template v-if="formData.type === 'quote'">
                 <strong class="font-semibold">Need a speedy estimate?</strong>
                 <span class="font-light">
@@ -213,26 +208,27 @@ onUnmounted(() => clearTimeout(timeoutId));
               </template>
               <template v-else>
                 <strong class="font-semibold">Have a project in mind?</strong>
-                <span>
-                  Let’s refine your idea and execute it with purpose.</span
-                >
+                <span class="font-light">
+                  Let’s refine your idea and execute it with purpose.
+                </span>
               </template>
-            </p>
+            </div>
 
             <div
-              class="flex p-1.5 sm:p-2 gap-1.5 sm:gap-2 bg-neutral-800 rounded-xl w-full max-w-lg"
+              class="w-full flex gap-1.5 sm:gap-2 bg-neutral-800 border border-b-0 border-neutral-700 rounded-t-2xl"
             >
               <button
                 v-for="formType in formTypes"
                 :key="formType.value"
                 type="button"
-                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg transition"
+                class="flex-1 py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase text-base font-poppins rounded-t-2xl transition cursor-pointer"
                 :class="
                   formData.type === formType.value
                     ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
                     : 'text-neutral-200'
                 "
                 :aria-pressed="formData.type === formType.value"
+                :disabled="isSubmitting"
                 @click="setFormType(formType.value)"
               >
                 {{ formType.label }}
@@ -241,15 +237,15 @@ onUnmounted(() => clearTimeout(timeoutId));
 
             <a
               href="mailto:me.edmarktuazon@gmail.com"
-              class="text-center lg:text-left text-neutral-400 underline text-base font-poppins font-light hover:text-vermilion-orange transition"
+              class="sr-only max-w-full break-words text-neutral-400 underline text-base font-poppins font-light hover:text-vermilion-orange transition"
             >
               Or reach out directly via email: me.edmarktuazon@gmail.com
             </a>
           </div>
 
-          <!--  form (right side) -->
+          <!-- form -->
           <form
-            class="min-w-0 space-y-6 bg-neutral-800 p-4 md:p-8 rounded-2xl border border-neutral-700"
+            class="w-full space-y-6 bg-neutral-800 p-4 md:p-8 border border-t border-neutral-700 rounded-b-2xl"
             @submit.prevent="submitForm"
           >
             <input
@@ -317,7 +313,7 @@ onUnmounted(() => clearTimeout(timeoutId));
                 id="message"
                 v-model="formData.message"
                 required
-                rows="14"
+                rows="13"
                 :disabled="isSubmitting"
                 class="w-full px-4 py-3 bg-neutral-900 border border-neutral-600 rounded-xl text-neutral-400 font-poppins font-light placeholder-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:border-transparent transition"
               ></textarea>

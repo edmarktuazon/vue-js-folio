@@ -198,7 +198,7 @@ const stats = [
               rel="noopener noreferrer"
               :aria-label="social.name"
               :title="social.name"
-              class="grid place-items-center h-9 w-9 rounded-xl bg-neutral-900 border border-neutral-600 text-neutral-400 transition hover:bg-vermilion-orange hover:!text-white focus-visible:outline focus-visible:outline-2"
+              class="grid place-items-center h-9 w-9 rounded-xl bg-neutral-900 border border-neutral-600 text-neutral-400 transition hover:bg-vermilion-orange hover:text-neutral-800 focus-visible:outline focus-visible:outline-2"
             >
               <font-awesome-icon
                 :icon="social.icon"
