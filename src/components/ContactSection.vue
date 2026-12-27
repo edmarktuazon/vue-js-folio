@@ -224,7 +224,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               <button
                 type="button"
                 @click="setFormType('quote')"
-                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 transition"
+                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg transition"
                 :class="
                   formData.type === 'quote'
                     ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
@@ -237,7 +237,7 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               <button
                 type="button"
                 @click="setFormType('project')"
-                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 transition"
+                class="flex-1 whitespace-nowrap py-2.5 px-2 sm:py-3 sm:px-5 font-bold uppercase font-poppins rounded-lg transition"
                 :class="
                   formData.type === 'project'
                     ? 'bg-vermilion-orange text-neutral-900 shadow-lg'
@@ -332,12 +332,12 @@ onUnmounted(() => timeoutId && clearTimeout(timeoutId));
               ></textarea>
             </div>
 
-            <div ref="captchaEl" class="w-full"></div>
+            <div ref="captchaEl"></div>
 
             <button
               type="submit"
               :disabled="isSubmitting || !captchaToken"
-              class="w-full py-4 bg-vermilion-orange uppercase font-poppins border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 text-neutral-900 font-bold rounded-lg transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+              class="w-full py-4 bg-vermilion-orange uppercase font-poppins border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-vermilion-orange text-neutral-900 font-bold rounded-lg transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
             >
               <span v-if="isSubmitting">
                 <svg

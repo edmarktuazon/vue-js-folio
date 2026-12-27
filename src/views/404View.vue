@@ -4,7 +4,7 @@
   >
     <div class="flex justify-center flex-col items-center z-50">
       <h1
-        class="font-bold text-neutral-400 font-bodoni my-4 ml-0 md:-ml-1 leading-none text-9xl"
+        class="font-bold text-neutral-100 font-bodoni my-4 ml-0 md:-ml-1 leading-none text-9xl"
       >
         404
       </h1>
@@ -22,7 +22,7 @@
 
       <router-link
         to="/"
-        class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold transition-all duration-200 py-2.5 cursor-pointer"
+        class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-vermilion-orange w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold transition-all duration-200 py-2.5 cursor-pointer"
       >
         Back to Home
       </router-link>

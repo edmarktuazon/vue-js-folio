@@ -155,7 +155,7 @@ const stats = computed(() => [
           <a
             :href="CV"
             target="_blank"
-            class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-neutral-300 w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold transition-all duration-200 py-2.5 cursor-pointer"
+            class="bg-vermilion-orange text-center font-poppins uppercase border border-transparent hover:border-vermilion-orange hover:bg-transparent hover:text-vermilion-orange w-[10.5rem] rounded-lg mt-6 text-neutral-800 font-bold transition-all duration-200 py-2.5 cursor-pointer"
           >
             Peek at my CV
           </a>
