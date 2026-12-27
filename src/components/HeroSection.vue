@@ -68,7 +68,7 @@ const workCategories = [
   {
     title: "Email Campaign Development",
     blurb:
-      "Customizing and maintaining legacy HTML email templates, executing email campaigns through marketing automation tool, and conduct testing for B2B and B2C marketing campaigns.",
+      "Customizing and maintaining legacy HTML email templates, executing email campaigns through marketing automation tool, and conduct testing for B2B and B2C marketing email campaigns.",
     tech: [
       "HTML",
       "CSS",
@@ -238,11 +238,11 @@ const stats = computed(() => [
             v-fade-up
             class="bg-neutral-900 border border-[#2a2b31] rounded-xl p-6 flex flex-col"
           >
-            <h3 class="text-[1.1875rem] font-semibold text-neutral-400">
+            <h3 class="text-lg font-poppins font-bold text-neutral-400">
               {{ category.title }}
             </h3>
             <p
-              class="mt-2 mb-4 text-[0.9375rem] leading-[1.65] font-poppins font-light text-neutral-200"
+              class="mt-2 mb-4 text-base leading-[1.65] font-poppins font-light text-neutral-200"
             >
               {{ category.blurb }}
             </p>

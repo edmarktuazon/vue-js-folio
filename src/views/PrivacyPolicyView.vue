@@ -153,7 +153,7 @@ watch(() => route.hash, scrollToHash);
           I’m just one email away
           <a
             href="mailto:me.edmarktuazon@gmail.com"
-            class="underline text-neutral-200 leading-relaxed pt-4"
+            class="underline text-neutral-200 leading-relaxed pt-4 hover:text-vermilion-orange transition"
             >me.edmarktuazon@gmail.com</a
           >.
         </p>
