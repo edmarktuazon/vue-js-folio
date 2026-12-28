@@ -58,7 +58,7 @@ const workExperiences = [
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h2
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-snug md:text-4xl whitespace-normal md:whitespace-nowrap"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-tight md:text-4xl whitespace-normal md:whitespace-nowrap"
         >
           <SectionNumber number="03" /> / Work experience
         </h2>
@@ -78,7 +78,7 @@ const workExperiences = [
 
         <div class="flex-1">
           <span
-            class="text-xs font-poppins font-light text-vermilion-orange uppercase tracking-wider"
+            class="text-vermilion-orange uppercase text-xs font-light font-poppins tracking-wider"
           >
             {{ work.period }}
           </span>

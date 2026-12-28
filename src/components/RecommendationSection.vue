@@ -40,7 +40,7 @@ const recommendations = [
         class="flex justify-start items-center mb-12 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
       >
         <h2
-          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-snug md:text-4xl whitespace-normal lg:whitespace-nowrap"
+          class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-tight md:text-4xl"
         >
           <SectionNumber number="04" /> / What clients say about working with me
         </h2>

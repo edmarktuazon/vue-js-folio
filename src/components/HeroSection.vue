@@ -115,7 +115,7 @@ const stats = [
           </p>
           <div class="w-full min-w-0 [container-type:inline-size]">
             <h1
-              class="mt-2 font-extrabold font-bodoni uppercase whitespace-nowrap leading-[1.05] text-[length:min(10.5cqi,4rem)] text-neutral-100"
+              class="mt-2 font-extrabold font-bodoni uppercase whitespace-nowrap leading-tight text-[length:min(10.5cqi,4rem)] text-neutral-100"
             >
               Edmark Tuazon
             </h1>
@@ -216,7 +216,7 @@ const stats = [
           class="flex justify-start items-center mb-8 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
         >
           <h2
-            class="text-neutral-100 tracking-wider uppercase font-extrabold font-bodoni text-2xl leading-snug whitespace-normal md:whitespace-nowrap"
+            class="text-neutral-100 tracking-wider uppercase font-extrabold font-bodoni text-2xl leading-tight whitespace-normal md:whitespace-nowrap"
           >
             <SectionNumber number="01" /> / Here's what I work with
           </h2>
@@ -241,7 +241,7 @@ const stats = [
               <li
                 v-for="item in category.tech"
                 :key="item"
-                class="text-[0.8125rem] text-neutral-400 bg-neutral-600 rounded-full px-3 py-1.5 flex items-center gap-1"
+                class="text-[0.8125rem] text-neutral-400 break-all bg-neutral-600 rounded-full px-3 py-1.5 flex items-center gap-1"
               >
                 <TailwindCSSIcon
                   v-if="item === 'Tailwind CSS'"

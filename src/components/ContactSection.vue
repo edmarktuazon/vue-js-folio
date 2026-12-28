@@ -184,7 +184,7 @@ onUnmounted(() => clearTimeout(timeoutId));
       <div class="bg-neutral-900 p-6 md:p-12 rounded-xl">
         <div class="text-center mb-12 lg:mb-24">
           <h2
-            class="text-3xl lg:text-5xl tracking-wider font-extrabold text-neutral-100 font-bodoni uppercase !leading-snug text-balance"
+            class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-tight md:!leading-snug md:text-5xl"
           >
             Want to start a project? <br />Let’s shape the web together
           </h2>
@@ -198,7 +198,7 @@ onUnmounted(() => clearTimeout(timeoutId));
         <div class="w-full max-w-2xl mx-auto flex flex-col">
           <!-- header -->
           <div class="w-full flex flex-col items-center gap-6 text-center">
-            <div class="text-neutral-400 text-base font-poppins">
+            <div class="text-neutral-400 text-base font-poppins text">
               <template v-if="formData.type === 'quote'">
                 <strong class="font-semibold">Need a speedy estimate?</strong>
                 <span class="font-light">
