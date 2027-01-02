@@ -131,7 +131,7 @@ const stats = [
             I build custom static and dynamic websites with a focus on
             usability, performance, and responsive design. I also bring 3+ years
             of commercial experience customizing, maintaining, and testing HTML
-            email campaigns using marketing automation platforms.
+            email campaigns using marketing automation platform.
           </p>
 
           <a
@@ -216,9 +216,9 @@ const stats = [
           class="flex justify-start items-center mb-8 gap-3 relative after:hidden after:w-full after:h-[0.0625rem] after:bg-neutral-600 after:mt-2 md:after:block"
         >
           <h2
-            class="text-neutral-100 tracking-wider uppercase font-extrabold font-bodoni text-2xl leading-tight whitespace-normal md:whitespace-nowrap"
+            class="text-neutral-100 tracking-wider uppercase font-extrabold font-bodoni text-2xl leading-tight md:leading-snug whitespace-normal md:whitespace-nowrap"
           >
-            <SectionNumber number="01" /> / Here's what I work with
+            <SectionNumber number="01" /> / What I work with
           </h2>
         </div>
 

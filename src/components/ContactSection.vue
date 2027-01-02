@@ -184,7 +184,7 @@ onUnmounted(() => clearTimeout(timeoutId));
       <div class="bg-neutral-900 p-6 md:p-12 rounded-xl">
         <div class="text-center mb-12 lg:mb-24">
           <h2
-            class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-tight md:!leading-snug md:text-5xl"
+            class="text-neutral-100 font-bodoni tracking-wider uppercase font-extrabold text-3xl leading-tight md:leading-snug md:text-5xl"
           >
             Want to start a project? <br />Let’s shape the web together
           </h2>
